@@ -45,6 +45,8 @@
   .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 12.5px;
          padding: 7px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; transform: translate(-50%, -110%);
          transition: opacity .08s; z-index: 10; }
+  .chart-title { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; margin: 0 2px 2px; position: sticky; left: 0; }
+  .chart-sub { font-size: 13.5px; color: var(--muted); margin: 0 2px 12px; line-height: 1.45; position: sticky; left: 0; max-width: 760px; }
   .legend { display: flex; gap: 18px; font-size: 12.5px; color: var(--sub); margin: 4px 2px 12px; flex-wrap: wrap; }
   .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
@@ -136,10 +138,12 @@
   <div class="prose">
     <p class="lead">Every time series has its own habits. Electricity load repeats every day. Traffic shifts within the hour. Economic indicators move on several clocks at once. A single forecasting architecture has to compromise between all of them. We went the other way: for each task, our loop designed an architecture of its own. On the OpenTS forecasting benchmark, that gave state-of-the-art results on 58 tasks, across 17 datasets in energy, traffic, environment, economy and health.</p>
 
-    <p>Each bar below is one of those tasks. Click it to open the architecture the loop built for it.</p>
+    <p>Click any bar below to open the architecture the loop built for that task.</p>
   </div>
 
   <div class="chart" id="chart">
+    <div class="chart-title">58 OpenTS forecasting tasks at state of the art</div>
+    <div class="chart-sub">Each bar is one task (dataset and forecast horizon): how much lower our test error is than the best public result. Click a bar to see its architecture.</div>
     <div class="legend">
       <span><i style="background:var(--purple-soft)"></i>beats public best</span>
       <span><i style="background:var(--tie)"></i>ties at 3 d.p.</span>

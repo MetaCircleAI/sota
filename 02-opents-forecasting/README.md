@@ -8,6 +8,11 @@ Our loop does not compromise: it designs a separate architecture for each task. 
 [OpenTS](https://decisionintelligence.github.io/OpenTS/) benchmark, that gave state-of-the-art results on
 **58 tasks across 17 datasets**, from power grids and road traffic to exchange rates and flu season.
 
+![58 OpenTS tasks at state of the art](figures/opents58_bars.png)
+
+**Figure 1.** Each bar is one task (dataset and forecast horizon), grouped by domain. Its height is how much
+lower our test error is than the best public result; light bars tie it to three decimals.
+
 - **All 58 results:** [`results/sota_tasks.csv`](results/sota_tasks.csv)
 - **Every architecture, interactive:** [`blog/index.html`](blog/index.html) (download and open it in a browser)
 
@@ -31,6 +36,9 @@ full top-10 lists are in [`results/`](results/).</sub>
 
 ![The four architectures](figures/four_architectures.png)
 
+**Figure 2.** The four released architectures. Purple boxes are the parts our loop chose; the gray box is
+the DUET design they all share.
+
 All four keep most of DUET's design and change only the two "experts" its router picks between. What
 differs is how each expert reads the last 512 steps of history.
 
@@ -50,6 +58,9 @@ compare this morning directly with every morning before it.
 Look at all the architectures together and the loop's choices line up with the domain:
 
 ![Views, modules and depth by domain](figures/domain_panel.png)
+
+**Figure 3.** For each domain: how many models read the history by cycles, by chunks, or split off the trend;
+how many modules a model uses on average; and how deep its modules stack.
 
 - **Energy runs on the calendar.** Most models read the history day by day.
 - **Traffic stays local.** Five-minute data leaves only a day or two of history, so the models read short

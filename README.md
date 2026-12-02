@@ -1,10 +1,8 @@
 # MetaCircle AI · SOTA
 
 We are building an unconventional "RSI" loop that automatically (or semi-automatically) improves model
-architectures.
-
-What makes it different: no agent proposes architectures one at a time. The loop generates them fully
-automatically, trains them, and keeps the ones that win.
+architectures. What makes it different: we don't need an agent to propose architectures one by one. The
+architectures are generated fully automatically.
 
 This repository collects what it has found. Over the next 30 days we are releasing our state-of-the-art
 results here, one folder per result: what we beat, by how much, what the new architecture looks like, and
