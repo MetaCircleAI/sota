@@ -1,6 +1,6 @@
 # OpenTS: 58 state-of-the-art forecasting models
 
-**Blog:** [58 state-of-the-art time-series forecasting models](blog/index.html), an interactive page where you can click through every architecture
+**Blog:** [58 state-of-the-art time-series forecasting models](https://metacircleai.github.io/sota/02-opents-forecasting/blog/), an interactive page where you can click through every architecture
 
 Every time series has its own habits. Electricity load repeats every day. Traffic shifts within the hour.
 Economic indicators move on several clocks at once. A single forecasting architecture has to compromise
@@ -71,7 +71,7 @@ how many modules a model uses on average; and how deep its modules stack.
 - **Health splits, then stops.** Every model separates the slow epidemic wave from day-to-day noise, then
   adds almost nothing.
 
-The [blog page](blog/index.html) goes through each one.
+The [blog page](https://metacircleai.github.io/sota/02-opents-forecasting/blog/) goes through each one.
 
 ## Run it yourself
 
