@@ -1,17 +1,20 @@
 # OpenTS: 58 state-of-the-art forecasting models
 
-**State of the art on 58 tasks of the [OpenTS](https://decisionintelligence.github.io/OpenTS/) forecasting
-benchmark, across 17 datasets in energy, traffic, environment, economy and health.**
+Every time series has its own habits. Electricity load repeats every day. Traffic shifts within the hour.
+Economic indicators move on several clocks at once. A single forecasting architecture has to compromise
+between all of them.
 
-Every time series has its own habits: electricity load repeats every day, traffic shifts within the hour,
-economic indicators move on several clocks at once. Instead of one architecture for all of them, our loop
-designed a separate architecture for each task. All 58 results are in [`results/sota_tasks.csv`](results/sota_tasks.csv);
-the interactive version, where you can click through every architecture, is the [blog page](blog/index.html).
+Our loop does not compromise: it designs a separate architecture for each task. On the
+[OpenTS](https://decisionintelligence.github.io/OpenTS/) benchmark, that gave state-of-the-art results on
+**58 tasks across 17 datasets**, from power grids and road traffic to exchange rates and flu season.
 
-## Four, up close
+- **All 58 results:** [`results/sota_tasks.csv`](results/sota_tasks.csv)
+- **Every architecture, interactive:** [`blog/index.html`](blog/index.html) (download and open it in a browser)
 
-We release four models with full training code. On all four tasks they beat both the OpenTS leaderboard and
-the best entry on the OpenTS foundation-model leaderboard.
+## Four models, released in full
+
+We release the code for four of them. Each beats the whole OpenTS leaderboard and every foundation model
+OpenTS lists, including ones fine-tuned on the same data.
 
 | | ETTm1-96 | ETTh2-96 | Weather-192 | CzeLan-720 |
 |:---|---:|---:|---:|---:|
@@ -21,64 +24,76 @@ the best entry on the OpenTS foundation-model leaderboard.
 | Leaderboard #3 | 0.289 · PatchTST, xPatch | 0.274 · PatchTST | 0.191 · HDMixer | 0.257 · Amplifier |
 | Best foundation model | 0.284 · ROSE | 0.267 · ROSE | 0.189 · ROSE | 0.253 · TTM |
 
-Test MSE on the OpenTS normalized metric, lower is better. Leaderboards retrieved on October 24, 2026
-([multivariate](https://decisionintelligence.github.io/OpenTS/result/forecasting/multivariate/),
+<sub>Test MSE, lower is better. Leaderboards as of October 24, 2026
+([standard](https://decisionintelligence.github.io/OpenTS/result/forecasting/multivariate/),
 [foundation models](https://decisionintelligence.github.io/OpenTS/result/forecasting/foundation/));
-full top-10 lists are in [`results/`](results/). Rows list distinct scores; tied methods share a row.
+full top-10 lists are in [`results/`](results/).</sub>
 
 ![The four architectures](figures/four_architectures.png)
 
-All four keep DUET's mixture-of-experts shell (router, channel attention, forecast head, loss and training
-loop) and replace the two experts the router picks between. Each expert is 64 units wide and reads the last
-512 steps of history in its own way:
+All four keep most of DUET's design and change only the two "experts" its router picks between. What
+differs is how each expert reads the last 512 steps of history.
 
-| File | What the experts do |
+Most of them read it **by the clock**: instead of cutting the window into consecutive chunks, they put the
+values from the same time of day, one from each of the last few days, into one token. That lets the model
+compare this morning directly with every morning before it.
+
+| Model | How it reads the history |
 |:---|:---|
-| [`models/ettm1_h96.py`](models/ettm1_h96.py) | Read the history by day and by half-day; one MLP on top |
-| [`models/weather_h192.py`](models/weather_h192.py) | Day and half-day views; an hourly view plus one whole-window token that attends to it |
-| [`models/etth2_h96.py`](models/etth2_h96.py) | Split into trend and seasonal parts, read both by week, seasonal attends to trend |
-| [`models/czelan_h720.py`](models/czelan_h720.py) | 32-step patches, an MLP and self-attention side by side |
+| [ETTm1](models/ettm1_h96.py) | By day and by half-day. One small MLP on top is all it needs. |
+| [Weather](models/weather_h192.py) | By day, half-day and hour, plus one token that summarizes the whole window. |
+| [ETTh2](models/etth2_h96.py) | Splits off the slow trend first, then reads both parts a week at a time. |
+| [CzeLan](models/czelan_h720.py) | Ignores the clock: 32-step chunks, with an MLP and attention side by side. |
 
-Shared modules are in [`models/blocks.py`](models/blocks.py), training settings in [`configs/`](configs/).
+## What each domain asks for
 
-## Patterns across domains
+Look at all the architectures together and the loop's choices line up with the domain:
 
 ![Views, modules and depth by domain](figures/domain_panel.png)
 
-Energy models follow the daily calendar. Traffic models read short patches: five-minute data leaves only a
-day or two of history, too little for a daily cycle. Environment models are the shallowest, economy models
-the deepest, and every health model starts by splitting trend from short-term changes. The
-[blog page](blog/index.html) discusses each domain.
+- **Energy runs on the calendar.** Most models read the history day by day.
+- **Traffic stays local.** Five-minute data leaves only a day or two of history, so the models read short
+  chunks and never use a daily cycle.
+- **Environment needs the right view, and little else.** The shallowest models of any domain.
+- **Economy stacks things up.** Markets move on several clocks at once; these are the deepest models.
+- **Health splits, then stops.** Every model separates the slow epidemic wave from day-to-day noise, then
+  adds almost nothing.
 
-## Reproduce
+The [blog page](blog/index.html) goes through each one.
 
-Python 3.8, PyTorch 2.4.1 with CUDA 12.4, one NVIDIA GPU (we used an A100-SXM4-40GB).
+## Run it yourself
+
+You need Python 3.8, PyTorch 2.4.1 with CUDA 12.4 and one NVIDIA GPU (we used an A100).
+
+**1. Install**
 
 ```bash
 pip install -r requirements.txt
-bash scripts/setup_third_party.sh      # official DUET code at commit dcc6e67 -> third_party/DUET
-# put the data in data/ as described in data/README.md
+bash scripts/setup_third_party.sh      # fetches the official DUET code into third_party/DUET
+```
+
+**2. Get the data.** Put the four CSV files in `data/`, as described in [`data/README.md`](data/README.md).
+
+**3. Train and evaluate**
+
+```bash
 CUDA_VISIBLE_DEVICES=0 python reproduce.py --task ETTm1_h96    --seed 2021
 CUDA_VISIBLE_DEVICES=0 python reproduce.py --task Weather_h192 --seed 2021
 CUDA_VISIBLE_DEVICES=0 python reproduce.py --task ETTh2_h96    --seed 2021
 CUDA_VISIBLE_DEVICES=0 python reproduce.py --task CzeLan_h720  --seed 2021
 ```
 
-Each task takes a few to about twenty minutes on an A100. Results go to `runs/<task>_seed2021/results.json`;
-expected values are in [`results/expected_results.json`](results/expected_results.json). Training saves a full
-checkpoint every epoch; add `--resume` to continue an interrupted run.
+Each task takes a few to about twenty minutes on an A100. The score lands in
+`runs/<task>_seed2021/results.json`; compare it with [`results/expected_results.json`](results/expected_results.json).
+If a run is interrupted, add `--resume` to continue from the last epoch.
 
-ETTm1, Weather and CzeLan reproduce bit for bit with seed 2021. ETTh2 training is not deterministic on GPU:
-three reruns with the same seed gave 0.2615, 0.2617 and 0.2655, all below the previous best of 0.270.
+ETTm1, Weather and CzeLan reproduce exactly. ETTh2 varies a little between runs on GPU: three reruns gave
+0.2615, 0.2617 and 0.2655, all below the previous best of 0.270.
 
-The protocol follows OpenTS: official train/validation/test splits (12/4/4 months for ETT, 7:1:2 for Weather
-and CzeLan), a StandardScaler fitted on the training split, and stride-1 rolling forecasts over the test split.
+To rerun the leaderboard leaders on the same tasks, see [`baselines/`](baselines/).
 
-**Baselines.** [`baselines/`](baselines/) reruns the leaderboard leaders (DUET on ETTm1, Weather and ETTh2;
-xPatch on CzeLan) with the official scripts and hyperparameters.
+---
 
-## Third-party code
-
-`third_party/DUET` is the official DUET / OpenTS benchmark code
-([decisionintelligence/DUET](https://github.com/decisionintelligence/DUET), MIT License), fetched at a fixed
-commit by `scripts/setup_third_party.sh` and not modified.
+<sub>Evaluation follows OpenTS: official train/validation/test splits, a scaler fitted on the training split,
+and rolling forecasts over the whole test split. `third_party/DUET` is the official DUET code
+([MIT License](https://github.com/decisionintelligence/DUET)), fetched at a fixed commit and not modified.</sub>
