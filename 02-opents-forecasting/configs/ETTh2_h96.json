@@ -1,0 +1,30 @@
+{
+  "task": "ETTh2_h96",
+  "dataset": "ETTh2",
+  "model": "etth2_h96",
+  "loader": "ett_hourly",
+  "data_file": "ETTh2_wide.csv",
+  "data_sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "hyperparameters": {
+    "CI": 1,
+    "batch_size": 32,
+    "d_ff": 512,
+    "d_model": 512,
+    "dropout": 0.5,
+    "e_layers": 1,
+    "factor": 3,
+    "fc_dropout": 0.1,
+    "horizon": 96,
+    "k": 1,
+    "loss": "MAE",
+    "lr": 0.0005,
+    "lradj": "type1",
+    "n_heads": 1,
+    "norm": true,
+    "num_epochs": 100,
+    "num_experts": 2,
+    "patch_len": 48,
+    "patience": 5,
+    "seq_len": 512
+  }
+}

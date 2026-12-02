@@ -1,0 +1,233 @@
+{
+  "source": "OpenTS multivariate forecasting leaderboard (https://decisionintelligence.github.io/OpenTS/result/forecasting/multivariate/)",
+  "retrieved": "2026-10-24",
+  "metric": "MSE",
+  "ranking": "standard competition ranking; ties share a rank",
+  "tasks": {
+    "ETTm1_h96": {
+      "ours": 0.27125,
+      "top10": [
+        {
+          "rank": 1,
+          "method": "DUET",
+          "mse": 0.279
+        },
+        {
+          "rank": 2,
+          "method": "PDF",
+          "mse": 0.286
+        },
+        {
+          "rank": 3,
+          "method": "PatchTST",
+          "mse": 0.289
+        },
+        {
+          "rank": 3,
+          "method": "xPatch",
+          "mse": 0.289
+        },
+        {
+          "rank": 5,
+          "method": "Pathformer",
+          "mse": 0.29
+        },
+        {
+          "rank": 6,
+          "method": "Amplifier",
+          "mse": 0.293
+        },
+        {
+          "rank": 6,
+          "method": "TimeMixer",
+          "mse": 0.293
+        },
+        {
+          "rank": 8,
+          "method": "PhaseFormer",
+          "mse": 0.296
+        },
+        {
+          "rank": 8,
+          "method": "TimeKAN",
+          "mse": 0.296
+        },
+        {
+          "rank": 10,
+          "method": "DLinear",
+          "mse": 0.3
+        },
+        {
+          "rank": 10,
+          "method": "iTransformer",
+          "mse": 0.3
+        }
+      ]
+    },
+    "Weather_h192": {
+      "ours": 0.183103,
+      "top10": [
+        {
+          "rank": 1,
+          "method": "Amplifier",
+          "mse": 0.188
+        },
+        {
+          "rank": 1,
+          "method": "DUET",
+          "mse": 0.188
+        },
+        {
+          "rank": 1,
+          "method": "TimeKAN",
+          "mse": 0.188
+        },
+        {
+          "rank": 4,
+          "method": "xPatch",
+          "mse": 0.19
+        },
+        {
+          "rank": 5,
+          "method": "HDMixer",
+          "mse": 0.191
+        },
+        {
+          "rank": 5,
+          "method": "PatchTST",
+          "mse": 0.191
+        },
+        {
+          "rank": 5,
+          "method": "Pathformer",
+          "mse": 0.191
+        },
+        {
+          "rank": 8,
+          "method": "TimeMixer",
+          "mse": 0.192
+        },
+        {
+          "rank": 9,
+          "method": "PDF",
+          "mse": 0.193
+        },
+        {
+          "rank": 10,
+          "method": "Crossformer",
+          "mse": 0.195
+        }
+      ]
+    },
+    "ETTh2_h96": {
+      "ours": 0.262335,
+      "top10": [
+        {
+          "rank": 1,
+          "method": "DUET",
+          "mse": 0.27
+        },
+        {
+          "rank": 1,
+          "method": "TimeKAN",
+          "mse": 0.27
+        },
+        {
+          "rank": 3,
+          "method": "SparseTSF",
+          "mse": 0.273
+        },
+        {
+          "rank": 4,
+          "method": "PatchTST",
+          "mse": 0.274
+        },
+        {
+          "rank": 5,
+          "method": "xPatch",
+          "mse": 0.275
+        },
+        {
+          "rank": 6,
+          "method": "NLinear",
+          "mse": 0.276
+        },
+        {
+          "rank": 6,
+          "method": "PDF",
+          "mse": 0.276
+        },
+        {
+          "rank": 8,
+          "method": "FITS",
+          "mse": 0.277
+        },
+        {
+          "rank": 9,
+          "method": "Pathformer",
+          "mse": 0.279
+        },
+        {
+          "rank": 10,
+          "method": "HDMixer",
+          "mse": 0.28
+        }
+      ]
+    },
+    "CzeLan_h720": {
+      "ours": 0.234427,
+      "top10": [
+        {
+          "rank": 1,
+          "method": "xPatch",
+          "mse": 0.242
+        },
+        {
+          "rank": 2,
+          "method": "DUET",
+          "mse": 0.252
+        },
+        {
+          "rank": 3,
+          "method": "Amplifier",
+          "mse": 0.257
+        },
+        {
+          "rank": 4,
+          "method": "iTransformer",
+          "mse": 0.261
+        },
+        {
+          "rank": 5,
+          "method": "TimeMixer",
+          "mse": 0.262
+        },
+        {
+          "rank": 6,
+          "method": "PatchMLP",
+          "mse": 0.268
+        },
+        {
+          "rank": 7,
+          "method": "PatchTST",
+          "mse": 0.27
+        },
+        {
+          "rank": 8,
+          "method": "PhaseFormer",
+          "mse": 0.272
+        },
+        {
+          "rank": 9,
+          "method": "PDF",
+          "mse": 0.273
+        },
+        {
+          "rank": 10,
+          "method": "TimeKAN",
+          "mse": 0.278
+        }
+      ]
+    }
+  }
+}

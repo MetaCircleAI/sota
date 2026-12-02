@@ -1,0 +1,1259 @@
+{
+  "source": "OpenTS foundation-model forecasting leaderboard (https://decisionintelligence.github.io/OpenTS/result/forecasting/foundation/)",
+  "retrieved": "2026-10-24",
+  "metric": "MSE",
+  "tasks": {
+    "ETTm1_h96": {
+      "ours": 0.27125,
+      "best_per_setting": {
+        "zero_shot": {
+          "method": "Sundial",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.296
+        },
+        "few_shot": {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.286
+        },
+        "full_shot": {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.284
+        }
+      },
+      "all_entries": [
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.286
+        },
+        {
+          "method": "LLMMixer",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.303
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.303
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.304
+        },
+        {
+          "method": "Moment",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.311
+        },
+        {
+          "method": "PatchTST",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.314
+        },
+        {
+          "method": "TimeLLM",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.314
+        },
+        {
+          "method": "CALF",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.317
+        },
+        {
+          "method": "iTransformer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.328
+        },
+        {
+          "method": "TimesFM",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.333
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.339
+        },
+        {
+          "method": "Dlinear",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.341
+        },
+        {
+          "method": "GPT4TS",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.346
+        },
+        {
+          "method": "UniTime",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.356
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.358
+        },
+        {
+          "method": "S2IPLLM",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.361
+        },
+        {
+          "method": "TimesNet",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.408
+        },
+        {
+          "method": "FITS",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.437
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.464
+        },
+        {
+          "method": "TimeMixer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.472
+        },
+        {
+          "method": "FedFormer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.521
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.284
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.285
+        },
+        {
+          "method": "PatchTST",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.289
+        },
+        {
+          "method": "GPT4TS",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.291
+        },
+        {
+          "method": "TimeMixer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.293
+        },
+        {
+          "method": "UniTime",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.298
+        },
+        {
+          "method": "Dlinear",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.3
+        },
+        {
+          "method": "iTransformer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.3
+        },
+        {
+          "method": "LLMMixer",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.302
+        },
+        {
+          "method": "FITS",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.303
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.321
+        },
+        {
+          "method": "CALF",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.333
+        },
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.335
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.339
+        },
+        {
+          "method": "TimesNet",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.34
+        },
+        {
+          "method": "FedFormer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.463
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.464
+        },
+        {
+          "method": "Sundial",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.296
+        },
+        {
+          "method": "Toto2",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.308
+        },
+        {
+          "method": "LightGTS",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.313
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.339
+        },
+        {
+          "method": "TimesFM",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.357
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.464
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.512
+        },
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.62
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.663
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.738
+        }
+      ]
+    },
+    "Weather_h192": {
+      "ours": 0.183103,
+      "best_per_setting": {
+        "zero_shot": {
+          "method": "Toto2",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.198
+        },
+        "few_shot": {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.193
+        },
+        "full_shot": {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.189
+        }
+      },
+      "all_entries": [
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.193
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.195
+        },
+        {
+          "method": "LLMMixer",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.204
+        },
+        {
+          "method": "TimeLLM",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.205
+        },
+        {
+          "method": "CALF",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.206
+        },
+        {
+          "method": "TimeMixer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.206
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.208
+        },
+        {
+          "method": "Moment",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.21
+        },
+        {
+          "method": "PatchTST",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.218
+        },
+        {
+          "method": "S2IPLLM",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.219
+        },
+        {
+          "method": "GPT4TS",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.225
+        },
+        {
+          "method": "FITS",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.227
+        },
+        {
+          "method": "iTransformer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.234
+        },
+        {
+          "method": "Dlinear",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.236
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.239
+        },
+        {
+          "method": "TimesNet",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.242
+        },
+        {
+          "method": "FedFormer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.26
+        },
+        {
+          "method": "UniTime",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.271
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.278
+        },
+        {
+          "method": "TimesFM",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.452
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.472
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.189
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.19
+        },
+        {
+          "method": "PatchTST",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.191
+        },
+        {
+          "method": "LLMMixer",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.192
+        },
+        {
+          "method": "TimeMixer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.192
+        },
+        {
+          "method": "UniTime",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.197
+        },
+        {
+          "method": "GPT4TS",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.2
+        },
+        {
+          "method": "iTransformer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.2
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.2
+        },
+        {
+          "method": "CALF",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.21
+        },
+        {
+          "method": "FITS",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.215
+        },
+        {
+          "method": "Dlinear",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.216
+        },
+        {
+          "method": "TimesNet",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.219
+        },
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.235
+        },
+        {
+          "method": "FedFormer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.265
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.278
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.472
+        },
+        {
+          "method": "Toto2",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.198
+        },
+        {
+          "method": "LightGTS",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.199
+        },
+        {
+          "method": "Sundial",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.208
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.229
+        },
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.232
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.25
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.259
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.278
+        },
+        {
+          "method": "TimesFM",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.452
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.472
+        }
+      ]
+    },
+    "ETTh2_h96": {
+      "ours": 0.262335,
+      "best_per_setting": {
+        "zero_shot": {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.277
+        },
+        "few_shot": {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.273
+        },
+        "full_shot": {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.267
+        }
+      },
+      "all_entries": [
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.273
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.285
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.292
+        },
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.295
+        },
+        {
+          "method": "TimesFM",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.295
+        },
+        {
+          "method": "CALF",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.297
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.298
+        },
+        {
+          "method": "Moment",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.299
+        },
+        {
+          "method": "TimeMixer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.302
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.308
+        },
+        {
+          "method": "LLMMixer",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.315
+        },
+        {
+          "method": "GPT4TS",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.331
+        },
+        {
+          "method": "iTransformer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.334
+        },
+        {
+          "method": "TimeLLM",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.342
+        },
+        {
+          "method": "PatchTST",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.344
+        },
+        {
+          "method": "UniTime",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.358
+        },
+        {
+          "method": "S2IPLLM",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.366
+        },
+        {
+          "method": "Dlinear",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.377
+        },
+        {
+          "method": "TimesNet",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.38
+        },
+        {
+          "method": "FITS",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.388
+        },
+        {
+          "method": "FedFormer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.4
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.267
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.27
+        },
+        {
+          "method": "PatchTST",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.274
+        },
+        {
+          "method": "FITS",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.277
+        },
+        {
+          "method": "TimeMixer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.281
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.285
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.292
+        },
+        {
+          "method": "LLMMixer",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.295
+        },
+        {
+          "method": "iTransformer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.297
+        },
+        {
+          "method": "GPT4TS",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.299
+        },
+        {
+          "method": "UniTime",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.299
+        },
+        {
+          "method": "Dlinear",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.3
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.311
+        },
+        {
+          "method": "CALF",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.319
+        },
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.324
+        },
+        {
+          "method": "TimesNet",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.334
+        },
+        {
+          "method": "FedFormer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.337
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.277
+        },
+        {
+          "method": "Sundial",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.282
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.285
+        },
+        {
+          "method": "LightGTS",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.287
+        },
+        {
+          "method": "Toto2",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.288
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.292
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.298
+        },
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.298
+        },
+        {
+          "method": "TimesFM",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.327
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.327
+        }
+      ]
+    },
+    "CzeLan_h720": {
+      "ours": 0.234427,
+      "best_per_setting": {
+        "zero_shot": {
+          "method": "Sundial",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.281
+        },
+        "few_shot": {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.258
+        },
+        "full_shot": {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.253
+        }
+      },
+      "all_entries": [
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.258
+        },
+        {
+          "method": "PatchTST",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.309
+        },
+        {
+          "method": "TimesNet",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.318
+        },
+        {
+          "method": "CALF",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.356
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.369
+        },
+        {
+          "method": "TimeLLM",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.385
+        },
+        {
+          "method": "LLMMixer",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.41
+        },
+        {
+          "method": "Moment",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.411
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.426
+        },
+        {
+          "method": "UniTime",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.45
+        },
+        {
+          "method": "iTransformer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.456
+        },
+        {
+          "method": "GPT4TS",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.469
+        },
+        {
+          "method": "Dlinear",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.513
+        },
+        {
+          "method": "TimesFM",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.632
+        },
+        {
+          "method": "TimeMixer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.649
+        },
+        {
+          "method": "S2IPLLM",
+          "category": "LLM-Based",
+          "setting": "few_shot",
+          "mse": 0.65
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.671
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 0.702
+        },
+        {
+          "method": "FITS",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.728
+        },
+        {
+          "method": "FedFormer",
+          "category": "Specific",
+          "setting": "few_shot",
+          "mse": 0.784
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "few_shot",
+          "mse": 1.445
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.253
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.26
+        },
+        {
+          "method": "iTransformer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.261
+        },
+        {
+          "method": "TimeMixer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.262
+        },
+        {
+          "method": "PatchTST",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.27
+        },
+        {
+          "method": "TimesNet",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.283
+        },
+        {
+          "method": "UniTime",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.289
+        },
+        {
+          "method": "FITS",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.291
+        },
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.301
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.323
+        },
+        {
+          "method": "CALF",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.335
+        },
+        {
+          "method": "LLMMixer",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.346
+        },
+        {
+          "method": "GPT4TS",
+          "category": "LLM-Based",
+          "setting": "full_shot",
+          "mse": 0.348
+        },
+        {
+          "method": "Dlinear",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.358
+        },
+        {
+          "method": "FedFormer",
+          "category": "Specific",
+          "setting": "full_shot",
+          "mse": 0.426
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.671
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "full_shot",
+          "mse": 0.702
+        },
+        {
+          "method": "Sundial",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.281
+        },
+        {
+          "method": "Toto2",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.376
+        },
+        {
+          "method": "ROSE",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.475
+        },
+        {
+          "method": "LightGTS",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.614
+        },
+        {
+          "method": "TimesFM",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.632
+        },
+        {
+          "method": "Timer",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.657
+        },
+        {
+          "method": "Chronos",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.671
+        },
+        {
+          "method": "TTM",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.692
+        },
+        {
+          "method": "MOIRAI",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.702
+        },
+        {
+          "method": "UniTS",
+          "category": "TS-Pretrain",
+          "setting": "zero_shot",
+          "mse": 0.85
+        }
+      ]
+    }
+  }
+}

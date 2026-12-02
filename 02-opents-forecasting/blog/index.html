@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>58 state-of-the-art time-series forecasting models</title>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+  :root {
+    --ink: #22262E; --sub: #4E5562; --muted: #737A88; --edge: #CDD3DC; --hair: #E6E9EF;
+    --bg: #F7F8FB; --purple: #5B16D6; --purple-fill: #F3EEFD; --purple-soft: #C9B5F5; --tie: #DCD0F8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: InterDisplay, "Inter Display", "Inter var", Inter, -apple-system, "SF Pro Text", system-ui, sans-serif;
+         font-feature-settings: "cv08", "cv11"; line-height: 1.6; font-size: 16px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 72px 24px 100px; }
+  .prose { max-width: 740px; margin: 0 auto; }
+  header { text-align: center; padding-bottom: 36px; margin-bottom: 40px; border-bottom: 1px solid var(--hair); }
+  h1 { font-size: 28px; font-weight: 650; letter-spacing: -0.025em; margin: 0 0 12px; line-height: 1.2; }
+  .authors { margin: 0 0 6px; font-size: 17px; font-weight: 500; color: var(--ink); }
+  .affils { margin: 0; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  p { margin: 0 0 18px; }
+  .lead { font-size: 18px; line-height: 1.65; }
+  h2 { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; margin: 48px 0 18px; }
+
+  /* chart */
+  .chart { position: relative; background: #fff; border: 1px solid var(--hair); border-radius: 16px; padding: 22px 22px 8px;
+           margin: 40px 0 32px; overflow-x: auto; }
+  .chart svg { display: block; width: 100%; height: auto; min-width: 920px; }
+  .bar { fill: var(--purple-soft); cursor: pointer; transition: fill .25s; }
+  .bar.tie { fill: var(--tie); }
+  .bar:hover, .bar.hover { fill: #8E66E8; }
+  .bar.sel { fill: var(--purple); }
+  .hit { fill: transparent; cursor: pointer; }
+  .axis text { font-size: 11px; fill: var(--muted); }
+  .axis line { stroke: var(--hair); }
+  .axis .zero { stroke: var(--edge); }
+  .xlab { font-size: 10.5px; fill: var(--sub); cursor: pointer; }
+  .xlab.sel { fill: var(--purple); font-weight: 650; }
+  .dom { font-size: 12px; fill: var(--sub); font-weight: 600; }
+  .domline { stroke: var(--edge); stroke-width: 1; }
+  .ytitle { font-size: 11.5px; fill: var(--muted); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 12.5px;
+         padding: 7px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; transform: translate(-50%, -110%);
+         transition: opacity .08s; z-index: 10; }
+  .legend { display: flex; gap: 18px; font-size: 12.5px; color: var(--sub); margin: 4px 2px 12px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  /* detail */
+  .detail { margin-top: 22px; background: #fff; border: 1px solid var(--hair); border-radius: 16px; padding: 26px 28px 30px;
+            display: grid; grid-template-columns: 230px 1fr; gap: 28px; min-height: 360px; }
+  .meta h3 { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; margin: 0; }
+  .meta .h { color: var(--muted); font-weight: 450; }
+  .meta .dom2 { color: var(--muted); font-size: 13px; margin: 4px 0 20px; }
+  .kv { font-size: 13px; color: var(--muted); margin: 0 0 3px; }
+  .kv-val { font-size: 22px; font-weight: 600; margin: 0 0 14px; font-variant-numeric: tabular-nums; }
+  .kv-val.accent { color: var(--purple); }
+  .nav { display: flex; gap: 8px; margin-top: 8px; }
+  .nav button { border: 1px solid var(--edge); background: #fff; color: var(--sub); border-radius: 8px;
+                padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .nav button:hover { border-color: var(--purple); color: var(--purple); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .arch { display: flex; align-items: center; justify-content: center; overflow-x: auto; }
+  .arch svg { max-width: 100%; height: auto; }
+  .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 40px; }
+
+  /* transitions */
+  .bar { transition: fill .25s ease; }
+  .arch > * { transition: opacity .14s ease, transform .14s ease; }
+  .arch.out > * { opacity: 0; transform: translateY(-6px); }
+  .arch .nd { opacity: 0; transform-box: fill-box; transform-origin: center;
+              animation: nodeIn .42s cubic-bezier(.2,.75,.25,1) forwards; animation-delay: var(--d); }
+  .arch .ln { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1;
+              animation: lineIn .34s cubic-bezier(.4,0,.2,1) forwards; animation-delay: var(--d); }
+  @keyframes nodeIn { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes lineIn { 0% { opacity: 0; stroke-dashoffset: 1; } 15% { opacity: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+  .meta.in > * { animation: metaIn .38s cubic-bezier(.2,.75,.25,1) both; }
+  .meta.in > *:nth-child(n+2) { animation-delay: .03s; }
+  .meta.in > *:nth-child(n+4) { animation-delay: .06s; }
+  .meta.in > *:nth-child(n+6) { animation-delay: .09s; }
+  @keyframes metaIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .arch .nd, .arch .ln, .meta.in > * { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+    .arch > *, .bar { transition: none; }
+  }
+
+  /* four tasks */
+  .fig { margin: 36px 0 40px; }
+  .fig img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .fig-placeholder { height: 480px; display: flex; align-items: center; justify-content: center;
+                     color: var(--muted); font-size: 14px; border: 2px dashed var(--edge); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 24px 0; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hair); }
+  th { font-weight: 600; color: var(--sub); font-size: 13px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #FAFBFC; }
+  .ours { font-weight: 650; color: var(--purple); }
+  .note { font-size: 13.5px; color: var(--muted); margin: 32px 0 0; line-height: 1.55; }
+
+  .swipe { display: none; font-size: 12px; color: var(--muted); margin: 0 2px 6px; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 44px 18px 80px; }
+    header { padding-bottom: 24px; margin-bottom: 28px; }
+    h1 { font-size: 24px; }
+    .lead { font-size: 16px; }
+    h2 { font-size: 22px; margin-top: 36px; }
+    .detail { grid-template-columns: 1fr; gap: 14px; padding: 20px; min-height: 0; }
+    .meta { display: grid; grid-template-columns: repeat(3, auto); column-gap: 14px; justify-content: start; }
+    .meta h3, .meta .dom2, .meta .nav { grid-column: 1 / -1; }
+    .meta .dom2 { margin-bottom: 12px; }
+    .meta .kv-group { display: block; }
+    .kv-val { font-size: 18px; margin-bottom: 4px; }
+    .hint { display: none; }
+    .nav { margin-top: 12px; }
+    .arch { justify-content: flex-start; }
+    .arch svg { max-width: none; }
+    .chart { padding: 18px 14px 8px; }
+    .swipe { display: block; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>58 state-of-the-art time-series forecasting models</h1>
+    <p class="authors">Bangzhe Huang<sup>1,3</sup>, Ziming Liu<sup>1,2</sup></p>
+    <p class="affils"><span><sup>1</sup> MetaCircle AI</span><span><sup>2</sup> College of AI, Tsinghua University</span><span><sup>3</sup> Department of Physics, Fudan University</span></p>
+  </header>
+
+  <div class="prose">
+    <p class="lead">Every time series has its own habits. Electricity load repeats every day. Traffic shifts within the hour. Economic indicators move on several clocks at once. A single forecasting architecture has to compromise between all of them. We went the other way: for each task, our loop designed an architecture of its own. On the OpenTS forecasting benchmark, that gave state-of-the-art results on 58 tasks, across 17 datasets in energy, traffic, environment, economy and health.</p>
+
+    <p>Each bar below is one of those tasks. Click it to open the architecture the loop built for it.</p>
+  </div>
+
+  <div class="chart" id="chart">
+    <div class="legend">
+      <span><i style="background:var(--purple-soft)"></i>beats public best</span>
+      <span><i style="background:var(--tie)"></i>ties at 3 d.p.</span>
+    </div>
+    <div class="swipe">Swipe to see all 58 tasks →</div>
+    <svg id="bars"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="detail">
+    <div class="meta" id="meta"></div>
+    <div class="arch" id="arch"></div>
+  </div>
+
+  <div class="prose">
+    <h2>Four, up close</h2>
+
+    <p>To see what the loop actually changes, take four of these tasks: ETTm1, ETTh2, Weather and CzeLan. On all four, the previous best model was DUET or xPatch. Our models keep most of DUET's design: the router, the channel attention, the forecast head and the training loop. What changes is the pair of experts the router picks between. These are small networks, 64 units wide, and each one decides how to read the last 512 steps of history.</p>
+
+    <div class="fig">
+      <img src="../figures/four_architectures.png" alt="Four architectures: ETTm1-96, Weather-192, ETTh2-96, CzeLan-720" loading="lazy">
+    </div>
+
+    <p>Most of them read the history by the clock. A standard model chops the window into consecutive chunks. A phase token does the opposite: it collects the values from the same time of day, one from each of the last few days, so the model can compare this morning directly with every morning before it.</p>
+
+    <p>From there, each dataset goes its own way. ETTm1 is sampled every 15 minutes; its model reads the history by day and by half-day, and one small MLP on top is all it needs. Weather, sampled every 10 minutes, also looks hour by hour, and adds a single token that summarizes the whole window and attends to the hourly ones. ETTh2 first splits the series into a slow trend and a seasonal part, reads both a week at a time, and lets the seasonal part look at the trend. CzeLan ignores the clock entirely: it cuts the history into 32-step patches and runs an MLP and attention side by side.</p>
+
+    <p>Four datasets, four ways of reading the past. Here is how they compare with the leaderboard and with the best foundation models:</p>
+
+    <div style="overflow-x: auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th class="num">ETTm1-96</th>
+        <th class="num">ETTh2-96</th>
+        <th class="num">Weather-192</th>
+        <th class="num">CzeLan-720</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="ours">
+        <td>Ours</td>
+        <td class="num">0.271</td>
+        <td class="num">0.262</td>
+        <td class="num">0.183</td>
+        <td class="num">0.234</td>
+      </tr>
+      <tr>
+        <td>Leaderboard #1</td>
+        <td class="num">0.279 · DUET</td>
+        <td class="num">0.270 · DUET, TimeKAN</td>
+        <td class="num">0.188 · Amplifier, DUET, TimeKAN</td>
+        <td class="num">0.242 · xPatch</td>
+      </tr>
+      <tr>
+        <td>Leaderboard #2</td>
+        <td class="num">0.286 · PDF</td>
+        <td class="num">0.273 · SparseTSF</td>
+        <td class="num">0.190 · xPatch</td>
+        <td class="num">0.252 · DUET</td>
+      </tr>
+      <tr>
+        <td>Leaderboard #3</td>
+        <td class="num">0.289 · PatchTST, xPatch</td>
+        <td class="num">0.274 · PatchTST</td>
+        <td class="num">0.191 · HDMixer</td>
+        <td class="num">0.257 · Amplifier</td>
+      </tr>
+      <tr>
+        <td>Best foundation model</td>
+        <td class="num">0.284 · ROSE</td>
+        <td class="num">0.267 · ROSE</td>
+        <td class="num">0.189 · ROSE</td>
+        <td class="num">0.253 · TTM</td>
+      </tr>
+    </tbody>
+  </table>
+    </div>
+
+    <p class="note">Scores are test MSE on the OpenTS normalized metric (lower is better), from single runs, compared with the OpenTS leaderboards as of October 24, 2026. Methods tied on a score share a row. On these four tasks the best foundation model is always a fine-tuned (full-shot) one. ETTh2 training is not bit-for-bit reproducible on GPU: three reruns with the same seed gave 0.2615, 0.2617 and 0.2655, all below the previous best of 0.270.</p>
+
+    <h2>What each domain asks for</h2>
+
+    <p>Zoom out to all the architectures and a pattern appears: the loop makes different choices in different domains. The figure sums them up, and each paragraph below offers an explanation.</p>
+
+    <div class="fig">
+      <img src="../figures/domain_panel.png" alt="Views, modules and depth of the architectures, by domain" loading="lazy">
+    </div>
+
+    <p><strong>Energy runs on the calendar.</strong> Power demand and transformer load rise and fall with the day, and most energy models read the history day by day, whether the data arrives every hour or every 15 minutes.</p>
+
+    <p><strong>Traffic stays local.</strong> Traffic data comes every five minutes, so the window a model sees covers only a day or two. A daily cycle barely repeats in that time, and no traffic model uses one. Instead, all of them read short patches, and the few that use a cycle pick one hour.</p>
+
+    <p><strong>Environment needs the right view, and little else.</strong> Weather and CzeLan get the shallowest models of any domain, yet they read the history in many different ways: by hour, half-day, day or patch. Once the view matches the data's own rhythm, there is little left for extra layers to do.</p>
+
+    <p><strong>Economy stacks things up.</strong> Markets and macro indicators move on several clocks at once, and none of them keeps good time. The economic models answer with the deepest stacks and the richest mix of views: most of them chain three or more modules.</p>
+
+    <p><strong>Health splits, then stops.</strong> Every health model starts by separating the slow epidemic wave from short-term ups and downs. After that, there is almost nothing on top. For epidemic curves, that one split does most of the work.</p>
+
+    <h2>Summary</h2>
+
+    <p>Different time series reward different architectures. Working one task at a time, our loop found state-of-the-art models for 58 OpenTS tasks, and its choices follow the structure of each domain: daily cycles in energy, short local windows in traffic, layered time scales in economy, trend and seasonal splits in health. Instead of one architecture for every series, it pays to find the right one for each task.</p>
+  </div>
+
+</div>
+
+<script>
+const TASKS = [{"domain": "Energy", "dataset": "ETTh1", "horizon": 96, "result": "beats", "ours": 0.3422, "ref": 0.352, "change": -2.79, "arch": [{"input": "Phase × 2", "detail": "", "levels": [["Channel MLP"], ["Temporal conv"]]}, {"input": "Phase", "detail": "", "levels": [["Channel MLP"]]}]}, {"domain": "Energy", "dataset": "ETTh1", "horizon": 192, "result": "beats", "ours": 0.3791, "ref": 0.392, "change": -3.3, "arch": null}, {"domain": "Energy", "dataset": "ETTh1", "horizon": 336, "result": "beats", "ours": 0.4018, "ref": 0.413, "change": -2.71, "arch": null}, {"domain": "Energy", "dataset": "ETTh2", "horizon": 96, "result": "beats", "ours": 0.2617, "ref": 0.27, "change": -3.08, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP"], ["Cross-attention", "Channel MLP"], ["Attention"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP"], ["Cross-attention", "Channel MLP"], ["Attention"]]}]}, {"domain": "Energy", "dataset": "ETTh2", "horizon": 192, "result": "beats", "ours": 0.3237, "ref": 0.331, "change": -2.21, "arch": [{"input": "Phase × 2", "detail": "", "levels": [["Cross-attention", "Attention", "Temporal MLP"], ["Channel MLP"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}]}, {"domain": "Energy", "dataset": "ETTh2", "horizon": 336, "result": "beats", "ours": 0.3491, "ref": 0.35, "change": -0.27, "arch": [{"input": "Phase · Patch", "detail": "", "levels": [["Channel MLP", "Attention", "Cross-attention"]]}, {"input": "Phase · Patch", "detail": "", "levels": [["Channel MLP", "Attention", "Cross-attention"]]}]}, {"domain": "Energy", "dataset": "ETTh2", "horizon": 720, "result": "beats", "ours": 0.3735, "ref": 0.379, "change": -1.45, "arch": [{"input": "Phase · Patch", "detail": "", "levels": [["Temporal MLP", "Cross-attention", "Temporal MLP"]]}, {"input": "Phase · Patch", "detail": "", "levels": [["Temporal MLP", "Cross-attention", "Temporal MLP"]]}]}, {"domain": "Energy", "dataset": "ETTm1", "horizon": 96, "result": "beats", "ours": 0.2712, "ref": 0.279, "change": -2.78, "arch": [{"input": "Phase × 2", "detail": "", "levels": []}, {"input": "Phase", "detail": "", "levels": [["Channel MLP"]]}]}, {"domain": "Energy", "dataset": "ETTm1", "horizon": 192, "result": "beats", "ours": 0.3129, "ref": 0.32, "change": -2.23, "arch": [{"input": "Phase × 2", "detail": "", "levels": [["Attention", "Channel MLP", "Cross-attention"]]}, {"input": "Phase × 2", "detail": "", "levels": [["Attention", "Channel MLP", "Cross-attention"]]}]}, {"domain": "Energy", "dataset": "ETTm1", "horizon": 336, "result": "beats", "ours": 0.3421, "ref": 0.348, "change": -1.7, "arch": [{"input": "Phase × 2", "detail": "", "levels": [["Attention", "Cross-attention", "Temporal conv"]]}, {"input": "Phase × 2", "detail": "", "levels": [["Temporal MLP", "Channel MLP", "Cross-attention"]]}]}, {"domain": "Energy", "dataset": "ETTm1", "horizon": 720, "result": "beats", "ours": 0.4003, "ref": 0.405, "change": -1.15, "arch": [{"input": "Patch · Phase", "detail": "", "levels": [["Channel MLP", "Temporal MLP", "Attention", "Channel MLP"]]}, {"input": "Phase × 2", "detail": "", "levels": [["Temporal MLP", "Temporal MLP"]]}]}, {"domain": "Energy", "dataset": "ETTm2", "horizon": 96, "result": "beats", "ours": 0.1569, "ref": 0.16, "change": -1.96, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Cross-attention", "Channel MLP"], ["Channel MLP"]]}]}, {"domain": "Energy", "dataset": "ETTm2", "horizon": 192, "result": "beats", "ours": 0.2107, "ref": 0.214, "change": -1.53, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Cross-attention"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal conv", "Attention", "Cross-attention"], ["Temporal MLP"]]}]}, {"domain": "Energy", "dataset": "ETTm2", "horizon": 336, "result": "beats", "ours": 0.2601, "ref": 0.267, "change": -2.59, "arch": [{"input": "Phase", "detail": "", "levels": [["Temporal MLP"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal conv", "Cross-attention"], ["Temporal conv"]]}]}, {"domain": "Energy", "dataset": "ETTm2", "horizon": 720, "result": "beats", "ours": 0.3396, "ref": 0.348, "change": -2.41, "arch": [{"input": "Patch", "detail": "", "levels": [["Temporal MLP"]]}, {"input": "Patch", "detail": "", "levels": [["Temporal MLP"], ["Temporal conv"]]}]}, {"domain": "Energy", "dataset": "Electricity", "horizon": 96, "result": "beats", "ours": 0.1249, "ref": 0.128, "change": -2.45, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Attention"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Channel MLP"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP"]]}]}, {"domain": "Energy", "dataset": "Electricity", "horizon": 720, "result": "beats", "ours": 0.1862, "ref": 0.193, "change": -3.52, "arch": [{"input": "Patch · Phase", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "", "levels": [["Attention"], ["Temporal conv"], ["Channel MLP"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}]}, {"domain": "Energy", "dataset": "Solar", "horizon": 96, "result": "beats", "ours": 0.1615, "ref": 0.167, "change": -3.27, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Channel MLP", "Cross-attention", "Attention"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Cross-attention", "Temporal conv", "Attention"]]}]}, {"domain": "Energy", "dataset": "Solar", "horizon": 192, "result": "beats", "ours": 0.1765, "ref": 0.187, "change": -5.59, "arch": [{"input": "Patch", "detail": "", "levels": [["Attention"], ["Channel MLP"], ["Temporal conv"]]}, {"input": "Patch", "detail": "", "levels": [["Attention"], ["Channel MLP"], ["Temporal conv"]]}]}, {"domain": "Energy", "dataset": "Solar", "horizon": 336, "result": "beats", "ours": 0.1845, "ref": 0.19, "change": -2.91, "arch": [{"input": "Patch", "detail": "", "levels": [["Attention"], ["Channel MLP"], ["Channel MLP"], ["Temporal conv"]]}, {"input": "Patch", "detail": "", "levels": [["Attention"], ["Channel MLP"], ["Channel MLP"], ["Temporal conv"]]}]}, {"domain": "Energy", "dataset": "Solar", "horizon": 720, "result": "beats", "ours": 0.1925, "ref": 0.197, "change": -2.29, "arch": [{"input": "Patch", "detail": "", "levels": [["Attention"], ["Channel MLP"], ["Channel MLP"], ["Temporal conv"]]}, {"input": "Patch", "detail": "", "levels": [["Temporal MLP"], ["Channel MLP"], ["Channel MLP"], ["Temporal conv"]]}]}, {"domain": "Traffic", "dataset": "PEMS04", "horizon": 336, "result": "tie", "ours": 0.1193, "ref": 0.119, "change": 0.25, "arch": [{"input": "Patch × 2", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal conv"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Attention"]]}]}, {"domain": "Traffic", "dataset": "PEMS04", "horizon": 720, "result": "beats", "ours": 0.1306, "ref": 0.135, "change": -3.27, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "", "levels": [["Channel MLP"], ["Cross-attention", "Attention"]]}]}, {"domain": "Traffic", "dataset": "PEMS08", "horizon": 96, "result": "beats", "ours": 0.1445, "ref": 0.172, "change": -15.97, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "", "levels": [["Cross-attention"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Temporal MLP", "Attention"], ["Channel MLP", "Channel MLP"]]}]}, {"domain": "Traffic", "dataset": "PEMS08", "horizon": 192, "result": "beats", "ours": 0.2362, "ref": 0.239, "change": -1.18, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Channel MLP", "Temporal conv"], ["Temporal conv"]]}]}, {"domain": "Traffic", "dataset": "PEMS08", "horizon": 336, "result": "beats", "ours": 0.249, "ref": 0.263, "change": -5.32, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Channel MLP"], ["Cross-attention"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal conv"], ["Temporal conv"]]}]}, {"domain": "Traffic", "dataset": "PEMS08", "horizon": 720, "result": "beats", "ours": 0.2706, "ref": 0.284, "change": -4.72, "arch": [{"input": "Phase · Patch", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "", "levels": [["Cross-attention"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Attention", "Channel MLP"]]}]}, {"domain": "Traffic", "dataset": "PEMS-BAY", "horizon": 96, "result": "tie", "ours": 0.4346, "ref": 0.435, "change": -0.1, "arch": [{"input": "Patch × 2", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP"], ["Cross-attention"]]}]}, {"domain": "Traffic", "dataset": "PEMS-BAY", "horizon": 720, "result": "beats", "ours": 0.5425, "ref": 0.564, "change": -3.81, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP", "Temporal conv"], ["Attention"], ["Cross-attention"]]}, {"input": "Patch × 2", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "", "levels": []}]}, {"domain": "Environment", "dataset": "Weather", "horizon": 96, "result": "beats", "ours": 0.1405, "ref": 0.143, "change": -1.77, "arch": [{"input": "Phase", "detail": "", "levels": [["Attention", "Temporal MLP"], ["Channel MLP"]]}, {"input": "Phase", "detail": "", "levels": [["Temporal MLP"]]}]}, {"domain": "Environment", "dataset": "Weather", "horizon": 192, "result": "beats", "ours": 0.1831, "ref": 0.188, "change": -2.6, "arch": [{"input": "Phase × 2", "detail": "", "levels": []}, {"input": "Phase · Patch", "detail": "", "levels": [["Channel MLP", "Cross-attention"], ["Temporal MLP"]]}]}, {"domain": "Environment", "dataset": "Weather", "horizon": 336, "result": "beats", "ours": 0.2316, "ref": 0.234, "change": -1.03, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase · Patch", "detail": "", "levels": []}]}, {"domain": "Environment", "dataset": "Weather", "horizon": 720, "result": "tie", "ours": 0.3048, "ref": 0.305, "change": -0.05, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal conv"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}]}, {"domain": "Environment", "dataset": "CzeLan", "horizon": 96, "result": "beats", "ours": 0.1596, "ref": 0.163, "change": -2.1, "arch": [{"input": "Phase · Patch", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "", "levels": [["Temporal MLP"]]}]}, {"domain": "Environment", "dataset": "CzeLan", "horizon": 192, "result": "beats", "ours": 0.1867, "ref": 0.19, "change": -1.75, "arch": [{"input": "Phase · Patch", "detail": "", "levels": [["Attention"]]}, {"input": "Phase × 2", "detail": "", "levels": []}]}, {"domain": "Environment", "dataset": "CzeLan", "horizon": 336, "result": "beats", "ours": 0.2076, "ref": 0.213, "change": -2.54, "arch": [{"input": "Phase · Patch", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Cross-attention"]]}]}, {"domain": "Environment", "dataset": "CzeLan", "horizon": 720, "result": "beats", "ours": 0.2344, "ref": 0.242, "change": -3.13, "arch": [{"input": "Patch", "detail": "", "levels": [["Attention", "Channel MLP"]]}, {"input": "Patch", "detail": "", "levels": [["Attention", "Channel MLP"]]}]}, {"domain": "Economy", "dataset": "Exchange", "horizon": 96, "result": "tie", "ours": 0.0787, "ref": 0.079, "change": -0.36, "arch": [{"input": "Phase · Patch", "detail": "", "levels": []}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Channel MLP"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal conv"]]}, {"input": "Patch · Phase", "detail": "", "levels": [["Channel MLP", "Channel MLP"]]}]}, {"domain": "Economy", "dataset": "Exchange", "horizon": 192, "result": "tie", "ours": 0.1581, "ref": 0.158, "change": 0.04, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP"], ["Temporal conv"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal conv"], ["Temporal MLP"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Cross-attention"], ["Temporal conv"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Cross-attention", "Channel MLP"], ["Channel MLP"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP"], ["Temporal conv"], ["Channel MLP"]]}]}, {"domain": "Economy", "dataset": "Exchange", "horizon": 336, "result": "beats", "ours": 0.2878, "ref": 0.294, "change": -2.11, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase · Patch", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal conv"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Attention"], ["Cross-attention"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal conv"], ["Temporal MLP"], ["Cross-attention"], ["Temporal MLP"]]}]}, {"domain": "Economy", "dataset": "Exchange", "horizon": 720, "result": "beats", "ours": 0.5299, "ref": 0.578, "change": -8.32, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Channel MLP"]]}, {"input": "Patch · Phase", "detail": "", "levels": [["Channel MLP"]]}, {"input": "Patch · Phase", "detail": "", "levels": [["Temporal MLP"]]}, {"input": "Phase · Patch", "detail": "", "levels": [["Channel MLP"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Temporal conv"], ["Channel MLP"]]}]}, {"domain": "Economy", "dataset": "FRED-MD", "horizon": 24, "result": "beats", "ours": 24.1292, "ref": 24.623, "change": -2.01, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP"], ["Cross-attention"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP", "Temporal MLP"], ["Channel MLP"], ["Attention"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal conv", "Cross-attention"], ["Attention"], ["Attention"]]}]}, {"domain": "Economy", "dataset": "FRED-MD", "horizon": 36, "result": "beats", "ours": 44.4365, "ref": 46.743, "change": -4.93, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Channel MLP"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Attention", "Attention"], ["Temporal conv"], ["Cross-attention"]]}, {"input": "Patch · Phase", "detail": "", "levels": [["Attention", "Channel MLP"], ["Channel MLP", "Temporal conv"]]}, {"input": "Phase · Patch", "detail": "", "levels": [["Attention"], ["Attention"], ["Temporal conv"], ["Cross-attention"]]}]}, {"domain": "Economy", "dataset": "NASDAQ", "horizon": 24, "result": "beats", "ours": 0.376, "ref": 0.516, "change": -27.14, "arch": [{"input": "Phase", "detail": "", "levels": [["Channel MLP"], ["Temporal MLP"], ["Temporal conv"], ["Temporal MLP"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP", "Attention"]]}]}, {"domain": "Economy", "dataset": "NASDAQ", "horizon": 36, "result": "beats", "ours": 0.5264, "ref": 0.691, "change": -23.82, "arch": [{"input": "Phase", "detail": "", "levels": [["Channel MLP"], ["Attention"], ["Attention"], ["Temporal MLP"]]}, {"input": "Patch · Phase", "detail": "", "levels": [["Cross-attention", "Attention"], ["Temporal conv"]]}]}, {"domain": "Economy", "dataset": "NASDAQ", "horizon": 48, "result": "beats", "ours": 0.6768, "ref": 0.989, "change": -31.56, "arch": [{"input": "Phase", "detail": "", "levels": [["Temporal conv"], ["Temporal conv"], ["Temporal MLP"], ["Attention"]]}, {"input": "Patch", "detail": "", "levels": [["Temporal MLP"], ["Attention", "Channel MLP"]]}]}, {"domain": "Economy", "dataset": "NASDAQ", "horizon": 60, "result": "beats", "ours": 0.9123, "ref": 1.119, "change": -18.47, "arch": [{"input": "Phase", "detail": "", "levels": [["Channel MLP"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Temporal MLP", "Attention"], ["Cross-attention"]]}]}, {"domain": "Economy", "dataset": "NN5", "horizon": 24, "result": "beats", "ours": 0.7161, "ref": 0.719, "change": -0.41, "arch": [{"input": "Phase · Patch", "detail": "", "levels": []}, {"input": "Phase × 2", "detail": "", "levels": [["Attention", "Cross-attention"], ["Attention"], ["Temporal conv"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Cross-attention", "Temporal conv", "Temporal conv"], ["Attention"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Channel MLP", "Attention", "Temporal MLP", "Temporal conv"]]}]}, {"domain": "Economy", "dataset": "NN5", "horizon": 36, "result": "tie", "ours": 0.649, "ref": 0.649, "change": -0.01, "arch": [{"input": "Phase × 2", "detail": "", "levels": []}, {"input": "Phase", "detail": "", "levels": [["Attention"], ["Channel MLP"], ["Channel MLP"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Attention", "Attention"], ["Temporal MLP", "Cross-attention"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Channel MLP", "Channel MLP"], ["Temporal MLP"]]}]}, {"domain": "Economy", "dataset": "NN5", "horizon": 48, "result": "beats", "ours": 0.6141, "ref": 0.616, "change": -0.3, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Cross-attention"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Temporal conv"], ["Temporal MLP"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Channel MLP"], ["Cross-attention", "Temporal conv"], ["Temporal MLP"]]}]}, {"domain": "Economy", "dataset": "NN5", "horizon": 60, "result": "beats", "ours": 0.5928, "ref": 0.599, "change": -1.03, "arch": [{"input": "Phase · Patch", "detail": "", "levels": []}, {"input": "Phase · Patch", "detail": "", "levels": [["Temporal conv"], ["Cross-attention"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Attention"], ["Cross-attention"], ["Channel MLP"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Channel MLP", "Temporal MLP"], ["Temporal MLP"], ["Attention"]]}]}, {"domain": "Health", "dataset": "Covid-19", "horizon": 24, "result": "beats", "ours": 0.9142, "ref": 0.925, "change": -1.17, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Temporal MLP"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Cross-attention"]]}]}, {"domain": "Health", "dataset": "Covid-19", "horizon": 36, "result": "beats", "ours": 1.2004, "ref": 1.236, "change": -2.88, "arch": [{"input": "Phase × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch × 2", "detail": "", "levels": [["Temporal MLP"]]}, {"input": "Phase × 2", "detail": "trend + seasonal", "levels": [["Temporal MLP"]]}]}, {"domain": "Health", "dataset": "Covid-19", "horizon": 48, "result": "beats", "ours": 1.5396, "ref": 1.675, "change": -8.08, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase · Patch", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase × 2", "detail": "", "levels": [["Channel MLP"], ["Attention"]]}]}, {"domain": "Health", "dataset": "Covid-19", "horizon": 60, "result": "beats", "ours": 1.9039, "ref": 2.005, "change": -5.04, "arch": [{"input": "Patch · Phase", "detail": "", "levels": []}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Phase · Patch", "detail": "", "levels": []}, {"input": "Patch · Phase", "detail": "", "levels": [["Temporal MLP"]]}]}, {"domain": "Health", "dataset": "ILI", "horizon": 24, "result": "beats", "ours": 1.5169, "ref": 1.577, "change": -3.81, "arch": [{"input": "Patch · Phase", "detail": "", "levels": [["Temporal MLP", "Channel MLP"]]}, {"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Channel MLP", "Channel MLP"], ["Temporal MLP"]]}]}, {"domain": "Health", "dataset": "ILI", "horizon": 36, "result": "beats", "ours": 1.5812, "ref": 1.596, "change": -0.92, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": []}, {"input": "Patch · Phase", "detail": "", "levels": []}]}, {"domain": "Health", "dataset": "ILI", "horizon": 48, "result": "beats", "ours": 1.5234, "ref": 1.632, "change": -6.65, "arch": [{"input": "Patch × 2", "detail": "trend + seasonal", "levels": [["Channel MLP"]]}, {"input": "Patch × 2", "detail": "", "levels": [["Temporal conv"]]}]}];
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const red = t => -t.change;
+
+/* ---------------- bar chart ---------------- */
+const BW = 15, GAP = 5, DGAP = 18, PL = 46, PT = 14, CH = 260, LBL = 74;
+let sel = 0;
+const svg = document.getElementById("bars"), tip = document.getElementById("tip");
+const bars = [], labs = [];
+
+function drawChart() {
+  const maxV = Math.max(...TASKS.map(red));
+  const top = Math.ceil(maxV / 5) * 5;
+  const xs = [];
+  let x = PL, prev = null;
+  TASKS.forEach(t => { if (prev && t.domain !== prev) x += DGAP; xs.push(x); x += BW + GAP; prev = t.domain; });
+  const W = x - GAP + 8, H = PT + CH + LBL + 26;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const y = v => PT + CH - v / top * CH;
+
+  const ax = el("g", { class: "axis" }, svg);
+  for (let v = 0; v <= top; v += 5) {
+    el("line", { x1: PL - 6, x2: W, y1: y(v), y2: y(v), class: v === 0 ? "zero" : "" }, ax);
+    el("text", { x: PL - 10, y: y(v) + 4, "text-anchor": "end" }, ax).textContent = v;
+  }
+  const yt = el("text", { class: "ytitle", transform: `translate(12 ${PT + CH / 2}) rotate(-90)`, "text-anchor": "middle" }, svg);
+  yt.textContent = "Test MSE reduction vs. public best (%)";
+
+  TASKS.forEach((t, i) => {
+    const v = Math.max(red(t), 0.12), bx = xs[i];
+    const b = el("rect", { x: bx, y: y(v), width: BW, height: y(0) - y(v), rx: 3, class: "bar" + (t.result === "tie" ? " tie" : "") }, svg);
+    const hit = el("rect", { x: bx - GAP / 2, y: PT, width: BW + GAP, height: CH + LBL, class: "hit" }, svg);
+    const lab = el("text", { class: "xlab", transform: `translate(${bx + BW / 2 + 3} ${y(0) + 10}) rotate(-60)`, "text-anchor": "end" }, svg);
+    lab.textContent = `${t.dataset}-${t.horizon}`;
+    bars.push(b); labs.push(lab);
+    for (const n of [b, hit, lab]) {
+      n.addEventListener("click", () => { select(i); if (window.innerWidth < 760) document.getElementById("meta").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      n.addEventListener("mouseenter", () => hover(i, bx + BW / 2, y(v)));
+      n.addEventListener("mouseleave", unhover);
+    }
+  });
+
+  let start = 0;
+  for (let i = 1; i <= TASKS.length; i++) {
+    if (i === TASKS.length || TASKS[i].domain !== TASKS[start].domain) {
+      const x0 = xs[start], x1 = xs[i - 1] + BW, yy = PT + CH + LBL + 4;
+      el("line", { x1: x0, x2: x1, y1: yy, y2: yy, class: "domline" }, svg);
+      const d = el("text", { x: (x0 + x1) / 2, y: yy + 16, "text-anchor": "middle", class: "dom" }, svg);
+      d.textContent = TASKS[start].domain;
+      start = i;
+    }
+  }
+}
+
+function hover(i, cx, cy) {
+  bars[i].classList.add("hover");
+  const t = TASKS[i], box = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, s = box.width / vb.width;
+  tip.innerHTML = `<b>${t.dataset}-${t.horizon}</b> &nbsp;${t.result === "tie" ? "tie" : "−" + red(t).toFixed(1) + "%"}`;
+  tip.style.left = (cx * s + svg.offsetLeft) + "px";
+  tip.style.top = (cy * s + svg.offsetTop - 4) + "px";
+  tip.style.opacity = 1;
+}
+function unhover() { bars.forEach(b => b.classList.remove("hover")); tip.style.opacity = 0; }
+
+/* ---------------- architecture diagram (adapted from interactive/template.html) ---------------- */
+const FB = 14, FD = 11, PAD = 12, BH = 32, IH = 46, AR = 22, SG = 7, CG = 26;
+const ctx = document.createElement("canvas").getContext("2d");
+const fontStack = getComputedStyle(document.body).fontFamily;
+const tw = (s, fs, w = 600) => { ctx.font = `${w} ${fs}px ${fontStack}`; return ctx.measureText(s).width; };
+
+function drawArch(arch) {
+  const cols = arch.map(e => {
+    const iw = Math.max(tw(e.input, FB), e.detail ? tw(e.detail, FD, 400) : 0) + 2 * PAD;
+    const lw = e.levels.map(lv => lv.reduce((a, l) => a + tw(l, FB) + 2 * PAD, 0) + SG * (lv.length - 1));
+    const h = (e.detail ? IH : BH) + e.levels.length * (AR + BH);
+    return { e, iw, w: Math.max(iw, ...lw), h };
+  });
+  const bodyW = cols.reduce((a, c) => a + c.w, 0) + CG * (cols.length - 1);
+  const colH = Math.max(...cols.map(c => c.h));
+  const fw = tw("Forecast", FB) + 2 * PAD + 20;
+  const W = Math.max(bodyW, fw) + 8, H = colH + AR + 12 + AR + BH + 8;
+  const s = el("svg", { viewBox: `-4 -4 ${W} ${H}`, width: W, height: H });
+  const defs = el("defs", {}, s);
+  const mk = el("marker", { id: "ah", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: "var(--purple)" }, mk);
+  const depthMax = Math.max(...arch.map(e => e.levels.length)) + 2;
+  const STEP = Math.min(75, 460 / depthMax);
+  const delay = d => `${Math.round(d * STEP)}ms`;
+  const line = (pts, arrow, d) => el("polyline", { points: pts.map(p => p.join(",")).join(" "), fill: "none",
+    stroke: "var(--purple)", "stroke-width": 1.4, "stroke-linejoin": "round", "stroke-linecap": "round",
+    pathLength: 1, class: "ln", style: `--d:${delay(d)}`,
+    ...(arrow ? { "marker-end": "url(#ah)" } : {}) }, s);
+  const box = (cx, ytop, w, h, label, detail, kind, d) => {
+    const g = el("g", { class: "nd", style: `--d:${delay(d)}` }, s);
+    el("rect", { x: cx - w / 2, y: ytop, width: w, height: h, rx: 7,
+      fill: kind === "mod" ? "var(--purple-fill)" : "#fff", stroke: kind === "mod" ? "var(--purple)" : "var(--edge)", "stroke-width": 1.4 }, g);
+    const t = el("text", { x: cx, y: ytop + (detail ? 19 : h / 2 + 5), "text-anchor": "middle", "font-size": FB, "font-weight": 600, fill: "var(--ink)" }, g);
+    t.textContent = label;
+    if (detail) { const dt = el("text", { x: cx, y: ytop + 36, "text-anchor": "middle", "font-size": FD, fill: "var(--sub)" }, g); dt.textContent = detail; }
+  };
+  let x = (W - 8 - bodyW) / 2;
+  const busY = colH + AR, bottoms = [];
+  for (const c of cols) {
+    const cx = x + c.w / 2, ih = c.e.detail ? IH : BH;
+    box(cx, 0, c.iw, ih, c.e.input, c.e.detail, "in", 0);
+    let y = ih, lvl = 0;
+    for (const lv of c.e.levels) {
+      const ws = lv.map(l => tw(l, FB) + 2 * PAD), tot = ws.reduce((a, b) => a + b, 0) + SG * (lv.length - 1);
+      let xx = cx - tot / 2; const xs = ws.map(w => { const m = xx + w / 2; xx += w + SG; return m; });
+      const dl = lvl + 0.45;
+      if (xs.length === 1) line([[cx, y], [cx, y + AR - 1]], true, dl);
+      else {
+        const ym = y + AR / 2;
+        line([[cx, y], [cx, ym]], false, dl); line([[Math.min(...xs), ym], [Math.max(...xs), ym]], false, dl);
+        xs.forEach(m => line([[m, ym], [m, y + AR - 1]], true, dl));
+      }
+      lvl += 1;
+      lv.forEach((l, k) => box(xs[k], y + AR, ws[k], BH, l, "", "mod", lvl));
+      y += AR + BH;
+    }
+    line([[cx, y], [cx, busY]], false, depthMax - 1.6); bottoms.push(cx);
+    x += c.w + CG;
+  }
+  const mid = (W - 8) / 2;
+  line([[Math.min(...bottoms, mid), busY], [Math.max(...bottoms, mid), busY]], false, depthMax - 1.1);
+  line([[mid, busY], [mid, busY + 12 + AR - 1]], true, depthMax - 0.7);
+  box(mid, busY + 12 + AR, fw, BH, "Forecast", "", "in", depthMax - 0.3);
+  return s;
+}
+
+/* ---------------- selection ---------------- */
+let swapTimer = null;
+function select(i, instant = false) {
+  sel = (i + TASKS.length) % TASKS.length;
+  bars.forEach((b, k) => b.classList.toggle("sel", k === sel));
+  labs.forEach((l, k) => l.classList.toggle("sel", k === sel));
+  const a = document.getElementById("arch");
+  clearTimeout(swapTimer);
+  if (instant || !a.firstChild || a.classList.contains("out")) render();
+  else { a.classList.add("out"); swapTimer = setTimeout(render, 140); }
+}
+function render() {
+  const t = TASKS[sel];
+  const meta = document.getElementById("meta");
+  meta.classList.remove("in"); void meta.offsetWidth; meta.classList.add("in");
+  meta.innerHTML = `
+    <h3>${t.dataset} <span class="h">· ${t.horizon}</span></h3>
+    <div class="dom2">${t.domain}</div>
+    <div class="kvg"><p class="kv">Ours (test MSE)</p><p class="kv-val accent">${t.ours.toFixed(3)}</p></div>
+    <div class="kvg"><p class="kv">Public best</p><p class="kv-val">${t.ref.toFixed(3)}</p></div>
+    <div class="kvg"><p class="kv">Change</p><p class="kv-val">${t.result === "tie" ? "tie" : t.change.toFixed(1) + "%"}</p></div>
+    <div class="nav"><button id="prev">← Prev</button><button id="next">Next →</button></div>
+    <div class="hint">Arrow keys also work.</div>`;
+  document.getElementById("prev").onclick = () => select(sel - 1);
+  document.getElementById("next").onclick = () => select(sel + 1);
+  const a = document.getElementById("arch");
+  a.classList.remove("out");
+  a.innerHTML = "";
+  if (t.arch) {
+    const s = drawArch(t.arch);
+    a.appendChild(s);
+    // narrow screens: wide architectures scroll sideways instead of shrinking below ~60% size
+    const natural = +s.getAttribute("width"), avail = a.clientWidth;
+    if (natural > avail) s.style.width = Math.max(avail, natural * 0.62) + "px";
+  }
+  else a.innerHTML = `<div class="empty">Architecture record not available for this task.</div>`;
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") select(sel - 1);
+  if (e.key === "ArrowRight") select(sel + 1);
+});
+
+drawChart();
+select(TASKS.findIndex(t => t.dataset === "ETTm1" && t.horizon === 96), true);
+</script>
+</body>
+</html>

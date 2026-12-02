@@ -1,0 +1,30 @@
+{
+  "task": "ETTm1_h96",
+  "dataset": "ETTm1",
+  "model": "ettm1_h96",
+  "loader": "ett_minute",
+  "data_file": "ETTm1.csv",
+  "data_sha256": "a22d0aa469c0e3484c4db9944caa783a6e1155d5d71fc1b6b573076443aa1f41",
+  "hyperparameters": {
+    "CI": 1,
+    "batch_size": 32,
+    "d_ff": 512,
+    "d_model": 512,
+    "dropout": 0.5,
+    "e_layers": 1,
+    "factor": 3,
+    "fc_dropout": 0.1,
+    "horizon": 96,
+    "k": 1,
+    "loss": "MAE",
+    "lr": 0.0005,
+    "lradj": "type1",
+    "n_heads": 1,
+    "norm": true,
+    "num_epochs": 100,
+    "num_experts": 2,
+    "patch_len": 48,
+    "patience": 3,
+    "seq_len": 512
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "metric": "test MSE, standardized with the training-split scaler, stride-1 rolling forecast (OpenTS protocol)",
+  "seed": 2021,
+  "hardware": "NVIDIA A100-SXM4-40GB",
+  "tasks": {
+    "ETTm1_h96":   {"ours": 0.271250, "leaderboard_first": {"model": "DUET", "mse": 0.279}},
+    "Weather_h192": {"ours": 0.183103, "leaderboard_first": {"model": "DUET", "mse": 0.188}},
+    "ETTh2_h96":   {"ours": 0.262335, "leaderboard_first": {"model": "DUET", "mse": 0.270}},
+    "CzeLan_h720": {"ours": 0.234427, "leaderboard_first": {"model": "xPatch", "mse": 0.242}}
+  }
+}
