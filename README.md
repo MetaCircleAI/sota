@@ -10,10 +10,10 @@ how to run it yourself.
 
 <!-- hero image: results grid with locked slots (to be added) -->
 
-| # | Result | In one line |
-|---:|:---|:---|
-| 1 | [SuperMimic Speedrun](01-supermimic-speedrun/) | A humanoid robot learns 129,487 human motions. What took 3 hours on one GPU now takes 16 minutes. |
-| 2 | [OpenTS forecasting](02-opents-forecasting/) | State of the art on 58 forecasting tasks, from power grids and road traffic to exchange rates and flu season. |
+| # | Result | In one line | Blog |
+|---:|:---|:---|:---|
+| 1 | [SuperMimic Speedrun](01-supermimic-speedrun/) | A humanoid robot learns 129,487 human motions. What took 3 hours on one GPU now takes 16 minutes. | [Read →](https://metacircleai.github.io/better-world-models/) |
+| 2 | [OpenTS forecasting](02-opents-forecasting/) | State of the art on 58 forecasting tasks, from power grids and road traffic to exchange rates and flu season. | [Read →](02-opents-forecasting/blog/index.html) |
 
 More are on the way.
 

@@ -1,5 +1,7 @@
 # OpenTS: 58 state-of-the-art forecasting models
 
+**Blog:** [58 state-of-the-art time-series forecasting models](blog/index.html), an interactive page where you can click through every architecture
+
 Every time series has its own habits. Electricity load repeats every day. Traffic shifts within the hour.
 Economic indicators move on several clocks at once. A single forecasting architecture has to compromise
 between all of them.
@@ -13,8 +15,7 @@ Our loop does not compromise: it designs a separate architecture for each task. 
 **Figure 1.** Each bar is one task (dataset and forecast horizon), grouped by domain. Its height is how much
 lower our test error is than the best public result; light bars tie it to three decimals.
 
-- **All 58 results:** [`results/sota_tasks.csv`](results/sota_tasks.csv)
-- **Every architecture, interactive:** [`blog/index.html`](blog/index.html) (download and open it in a browser)
+All 58 results are in [`results/sota_tasks.csv`](results/sota_tasks.csv).
 
 ## Four models, released in full
 

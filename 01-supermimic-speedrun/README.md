@@ -1,5 +1,7 @@
 # SuperMimic: a humanoid that learns to move in 16 minutes
 
+**Blog:** [How Much Better Can World Models Get by Changing Only the Architecture?](https://metacircleai.github.io/better-world-models/)
+
 [SuperMimic](https://arxiv.org/abs/2610.28480) teaches a Unitree G1 humanoid robot to copy human motion.
 It first learns a world model of the robot, then trains the robot's policy inside that model. On one
 H100 it needs about **3 hours** to reach its target score on all 129,487 motions.
@@ -44,7 +46,3 @@ The code, the rules and every record live in the
   [16.08 min](https://github.com/MetaCircleAI/supermimic-speedrun/blob/main/records/2026-11-26_joint_muon/README.md) ·
   [27.57 min](https://github.com/MetaCircleAI/supermimic-speedrun/blob/main/records/2026-11-09_joint_adam/README.md)
 - [The rules](https://github.com/MetaCircleAI/supermimic-speedrun/blob/main/RULES.md), if you want to try to beat it
-
-## Read more
-
-[How Much Better Can World Models Get by Changing Only the Architecture?](https://metacircleai.github.io/better-world-models/)
