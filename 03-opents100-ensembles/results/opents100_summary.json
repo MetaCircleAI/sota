@@ -1,0 +1,3988 @@
+{
+  "schema": "opents100-public-summary/v1",
+  "protocol": "zero-leakage val_prefix freeze -> 3-seed pure-FP32 deterministic CUDA locked test",
+  "seeds": [
+    2021,
+    71,
+    89
+  ],
+  "total_tasks": 100,
+  "datasets": {
+    "AQShunyi": {
+      "rows": 35064,
+      "channels": 11,
+      "period": 24,
+      "train_end": 21038,
+      "val_end": 28051,
+      "regime": "Phase/seasonal"
+    },
+    "AQWan": {
+      "rows": 35064,
+      "channels": 11,
+      "period": 24,
+      "train_end": 21038,
+      "val_end": 28051,
+      "regime": "Phase/seasonal"
+    },
+    "Covid_19": {
+      "rows": 1392,
+      "channels": 948,
+      "period": 7,
+      "train_end": 973,
+      "val_end": 1113,
+      "regime": "Short series"
+    },
+    "CzeLan": {
+      "rows": 19934,
+      "channels": 11,
+      "period": 48,
+      "train_end": 13953,
+      "val_end": 15947,
+      "regime": "Phase/seasonal"
+    },
+    "ETTh1": {
+      "rows": 14400,
+      "channels": 7,
+      "period": 24,
+      "train_end": 8640,
+      "val_end": 11520,
+      "regime": "Phase/seasonal"
+    },
+    "ETTh2": {
+      "rows": 14400,
+      "channels": 7,
+      "period": 24,
+      "train_end": 8640,
+      "val_end": 11520,
+      "regime": "Phase/seasonal"
+    },
+    "ETTm1": {
+      "rows": 57600,
+      "channels": 7,
+      "period": 96,
+      "train_end": 34560,
+      "val_end": 46080,
+      "regime": "Phase/seasonal"
+    },
+    "ETTm2": {
+      "rows": 57600,
+      "channels": 7,
+      "period": 96,
+      "train_end": 34560,
+      "val_end": 46080,
+      "regime": "Phase/seasonal"
+    },
+    "Electricity": {
+      "rows": 26304,
+      "channels": 321,
+      "period": 24,
+      "train_end": 18412,
+      "val_end": 21043,
+      "regime": "Graph/multichannel"
+    },
+    "Exchange": {
+      "rows": 7588,
+      "channels": 8,
+      "period": 5,
+      "train_end": 5311,
+      "val_end": 6070,
+      "regime": "Financial"
+    },
+    "FRED_MD": {
+      "rows": 728,
+      "channels": 107,
+      "period": 12,
+      "train_end": 509,
+      "val_end": 582,
+      "regime": "Short series"
+    },
+    "ILI": {
+      "rows": 966,
+      "channels": 7,
+      "period": 52,
+      "train_end": 675,
+      "val_end": 772,
+      "regime": "Short series"
+    },
+    "METR_LA": {
+      "rows": 34272,
+      "channels": 207,
+      "period": 288,
+      "train_end": 23989,
+      "val_end": 27417,
+      "regime": "Graph/multichannel"
+    },
+    "NASDAQ": {
+      "rows": 1244,
+      "channels": 5,
+      "period": 5,
+      "train_end": 870,
+      "val_end": 995,
+      "regime": "Financial"
+    },
+    "NN5": {
+      "rows": 791,
+      "channels": 111,
+      "period": 7,
+      "train_end": 553,
+      "val_end": 632,
+      "regime": "Short series"
+    },
+    "NYSE": {
+      "rows": 1243,
+      "channels": 5,
+      "period": 5,
+      "train_end": 869,
+      "val_end": 994,
+      "regime": "Financial"
+    },
+    "PEMS04": {
+      "rows": 16992,
+      "channels": 307,
+      "period": 288,
+      "train_end": 10194,
+      "val_end": 13593,
+      "regime": "Graph/multichannel"
+    },
+    "PEMS08": {
+      "rows": 17856,
+      "channels": 170,
+      "period": 288,
+      "train_end": 10713,
+      "val_end": 14284,
+      "regime": "Graph/multichannel"
+    },
+    "PEMS_BAY": {
+      "rows": 52116,
+      "channels": 325,
+      "period": 288,
+      "train_end": 36480,
+      "val_end": 41692,
+      "regime": "Graph/multichannel"
+    },
+    "Solar": {
+      "rows": 52560,
+      "channels": 137,
+      "period": 144,
+      "train_end": 31536,
+      "val_end": 42048,
+      "regime": "Graph/multichannel"
+    },
+    "Traffic": {
+      "rows": 17544,
+      "channels": 862,
+      "period": 24,
+      "train_end": 12280,
+      "val_end": 14035,
+      "regime": "Graph/multichannel"
+    },
+    "Weather": {
+      "rows": 52696,
+      "channels": 21,
+      "period": 144,
+      "train_end": 36886,
+      "val_end": 42156,
+      "regime": "Phase/seasonal"
+    },
+    "Wike2000": {
+      "rows": 792,
+      "channels": 2000,
+      "period": 7,
+      "train_end": 553,
+      "val_end": 633,
+      "regime": "Short series"
+    },
+    "Wind": {
+      "rows": 48673,
+      "channels": 7,
+      "period": 96,
+      "train_end": 34070,
+      "val_end": 38938,
+      "regime": "Graph/multichannel"
+    },
+    "ZafNoo": {
+      "rows": 19225,
+      "channels": 11,
+      "period": 48,
+      "train_end": 13457,
+      "val_end": 15380,
+      "regime": "Phase/seasonal"
+    }
+  },
+  "public_comparison": {
+    "paired": 100,
+    "wins": 59,
+    "ties": 0,
+    "losses": 41,
+    "dataset_paired": 25,
+    "dataset_wins": 14,
+    "full_dataset_paired": 25,
+    "full_dataset_wins": 10,
+    "median_ratio": 0.9902433420887565,
+    "geometric_mean_ratio": 0.9819926916448398,
+    "lodo_under_1": 25,
+    "lodo_total": 25,
+    "lodo_best": {
+      "dataset": "Exchange",
+      "gm": 0.9725550144030283
+    },
+    "lodo_worst": {
+      "dataset": "PEMS08",
+      "gm": 0.9970834412376735
+    }
+  },
+  "leave_one_dataset_out_public": {
+    "AQShunyi": 0.9819277550140314,
+    "AQWan": 0.9816153491050158,
+    "Covid_19": 0.9849604025828295,
+    "CzeLan": 0.9808085402222254,
+    "ETTh1": 0.979526589491946,
+    "ETTh2": 0.9808828307068526,
+    "ETTm1": 0.9819390373529451,
+    "ETTm2": 0.9822636127112443,
+    "Electricity": 0.9845398725778108,
+    "Exchange": 0.9725550144030283,
+    "FRED_MD": 0.9836418328522378,
+    "ILI": 0.9755800740573047,
+    "METR_LA": 0.9808850857247093,
+    "NASDAQ": 0.9764383762105029,
+    "NN5": 0.9858343969458754,
+    "NYSE": 0.9758009339098186,
+    "PEMS04": 0.9853984228112023,
+    "PEMS08": 0.9970834412376735,
+    "PEMS_BAY": 0.9898388040612406,
+    "Solar": 0.983640260307423,
+    "Traffic": 0.9823690156625559,
+    "Weather": 0.9811066987276087,
+    "Wike2000": 0.9816407486137714,
+    "Wind": 0.9803869651545141,
+    "ZafNoo": 0.9794355246296633
+  },
+  "tasks": [
+    {
+      "dataset": "AQShunyi",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "PeriodicLagGraphFormerNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINStarNet"
+      ],
+      "seq_lens": [
+        672,
+        672,
+        504,
+        504
+      ],
+      "parameters": 595667,
+      "member_parameters": [
+        43844,
+        419259,
+        48578,
+        83986
+      ],
+      "mse": [
+        0.6387701966303344,
+        0.6374541264686858,
+        0.6437103078316037
+      ],
+      "mae": [
+        0.4743309337444685,
+        0.47383326406101084,
+        0.47449679781642723
+      ],
+      "mean_mse": 0.639978210310208,
+      "mean_mae": 0.47422033187396884,
+      "public_best_mse": 0.633,
+      "vs_public_ratio": 1.011024028926079
+    },
+    {
+      "dataset": "AQShunyi",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "HorizonGatedOrthoDualTower",
+        "PeriodicLagGraphFormerNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        512,
+        672,
+        336,
+        504
+      ],
+      "parameters": 931467,
+      "member_parameters": [
+        329258,
+        440157,
+        64898,
+        97154
+      ],
+      "mse": [
+        0.6792002924082592,
+        0.6785215843320598,
+        0.6806416562717409
+      ],
+      "mae": [
+        0.4919809029115015,
+        0.49092079077249184,
+        0.4921297182737847
+      ],
+      "mean_mse": 0.67945451100402,
+      "mean_mae": 0.4916771373192593,
+      "public_best_mse": 0.673,
+      "vs_public_ratio": 1.0095906552808618
+    },
+    {
+      "dataset": "AQShunyi",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseSpectralGatedDUET",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        9072,
+        2736,
+        504,
+        9120
+      ],
+      "parameters": 1647201,
+      "member_parameters": [
+        517757,
+        450151,
+        288355,
+        390938
+      ],
+      "mse": [
+        0.6788960610813431,
+        0.681069951947826,
+        0.6814172219565993
+      ],
+      "mae": [
+        0.49431215569606274,
+        0.49239793990062986,
+        0.4939637595880123
+      ],
+      "mean_mse": 0.6804610783285895,
+      "mean_mae": 0.49355795172823497,
+      "public_best_mse": 0.702,
+      "vs_public_ratio": 0.9693177753968512
+    },
+    {
+      "dataset": "AQShunyi",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        1008,
+        9072,
+        2736,
+        9120
+      ],
+      "parameters": 1622690,
+      "member_parameters": [
+        90548,
+        650237,
+        582631,
+        299274
+      ],
+      "mse": [
+        0.6965147417733166,
+        0.7009626801997454,
+        0.7079598108289012
+      ],
+      "mae": [
+        0.5061771760243059,
+        0.5099719105643734,
+        0.51071390106994
+      ],
+      "mean_mse": 0.7018124109339877,
+      "mean_mae": 0.5089543292195398,
+      "public_best_mse": 0.742,
+      "vs_public_ratio": 0.945838828752005
+    },
+    {
+      "dataset": "AQWan",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagGraphFormerNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINStarNet"
+      ],
+      "seq_lens": [
+        512,
+        672,
+        504,
+        504
+      ],
+      "parameters": 1338615,
+      "member_parameters": [
+        786792,
+        419259,
+        48578,
+        83986
+      ],
+      "mse": [
+        0.7280881708705981,
+        0.7339109511433562,
+        0.7333928999608105
+      ],
+      "mae": [
+        0.45126646196496617,
+        0.45249682934782764,
+        0.45357001672796954
+      ],
+      "mean_mse": 0.731797340658255,
+      "mean_mae": 0.4524444360135878,
+      "public_best_mse": 0.73,
+      "vs_public_ratio": 1.0024621104907603
+    },
+    {
+      "dataset": "AQWan",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "SparseSpectralGatedDUET",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "MultiRateNHitsEchoNet"
+      ],
+      "seq_lens": [
+        512,
+        9072,
+        2736,
+        9120
+      ],
+      "parameters": 1357186,
+      "member_parameters": [
+        283091,
+        468037,
+        400419,
+        205639
+      ],
+      "mse": [
+        0.7515813561741581,
+        0.7498305602936115,
+        0.7564755652616741
+      ],
+      "mae": [
+        0.46321581381259036,
+        0.46287142750324606,
+        0.4651505536559612
+      ],
+      "mean_mse": 0.7526291605764812,
+      "mean_mae": 0.46374593165726585,
+      "public_best_mse": 0.762,
+      "vs_public_ratio": 0.9877023104678231
+    },
+    {
+      "dataset": "AQWan",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseSpectralGatedDUET",
+        "ModernTCNEchoNet"
+      ],
+      "seq_lens": [
+        9072,
+        2736,
+        504,
+        9120
+      ],
+      "parameters": 1471931,
+      "member_parameters": [
+        517757,
+        450151,
+        288355,
+        215668
+      ],
+      "mse": [
+        0.7818871648697332,
+        0.7873801593568523,
+        0.7868699071848179
+      ],
+      "mae": [
+        0.4754737323411366,
+        0.47403565769671374,
+        0.47567007903025316
+      ],
+      "mean_mse": 0.7853790771371345,
+      "mean_mae": 0.47505982302270117,
+      "public_best_mse": 0.801,
+      "vs_public_ratio": 0.9804982236418658
+    },
+    {
+      "dataset": "AQWan",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseEchoSpectralDUETNet",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        9072,
+        2736,
+        9120,
+        9120
+      ],
+      "parameters": 2135648,
+      "member_parameters": [
+        650237,
+        582631,
+        299274,
+        603506
+      ],
+      "mse": [
+        0.8223830433097137,
+        0.8259283237921363,
+        0.8233660910108989
+      ],
+      "mae": [
+        0.4909258648541146,
+        0.4899533401572375,
+        0.4884009965933792
+      ],
+      "mean_mse": 0.8238924860375829,
+      "mean_mae": 0.4897600672015771,
+      "public_best_mse": 0.829,
+      "vs_public_ratio": 0.9938389457630675
+    },
+    {
+      "dataset": "Covid_19",
+      "horizon": 24,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "SparseSpectralGatedDUET",
+        "MultiWeekLagStarV2Net",
+        "MultiWeekLagStarV2Net"
+      ],
+      "seq_lens": [
+        36,
+        36,
+        70,
+        112
+      ],
+      "parameters": 389664,
+      "member_parameters": [
+        2861,
+        7686,
+        185050,
+        194067
+      ],
+      "mse": [
+        0.90273290642255,
+        0.8913469813782905,
+        0.8893940427050072
+      ],
+      "mae": [
+        0.03443757445991358,
+        0.03238644816057634,
+        0.03289567253192482
+      ],
+      "mean_mse": 0.8944913101686159,
+      "mean_mae": 0.033239898384138246,
+      "public_best_mse": 0.925,
+      "vs_public_ratio": 0.9670176326147198
+    },
+    {
+      "dataset": "Covid_19",
+      "horizon": 36,
+      "ensemble_size": 3,
+      "families": [
+        "MultiWeekLagStarV2Net",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        70,
+        15,
+        30
+      ],
+      "parameters": 189218,
+      "member_parameters": [
+        187450,
+        614,
+        1154
+      ],
+      "mse": [
+        1.1438588934390566,
+        1.145292253942234,
+        1.147092919599594
+      ],
+      "mae": [
+        0.040817867821421494,
+        0.040396901328518635,
+        0.04021481019555212
+      ],
+      "mean_mse": 1.1454146889936283,
+      "mean_mae": 0.04047652644849742,
+      "public_best_mse": 1.236,
+      "vs_public_ratio": 0.9267109134252657
+    },
+    {
+      "dataset": "Covid_19",
+      "horizon": 48,
+      "ensemble_size": 3,
+      "families": [
+        "SparseSpectralGatedDUET",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        36,
+        15,
+        30
+      ],
+      "parameters": 10834,
+      "member_parameters": [
+        8478,
+        818,
+        1538
+      ],
+      "mse": [
+        1.4501737350491672,
+        1.4514928078427187,
+        1.4506387457181356
+      ],
+      "mae": [
+        0.04628783180732357,
+        0.04643372476563117,
+        0.043971395880139985
+      ],
+      "mean_mse": 1.4507684295366738,
+      "mean_mae": 0.04556431748436491,
+      "public_best_mse": 1.675,
+      "vs_public_ratio": 0.8661304056935366
+    },
+    {
+      "dataset": "Covid_19",
+      "horizon": 60,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "FrequencyDecomposedRevINNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        36,
+        36,
+        15,
+        30
+      ],
+      "parameters": 11351,
+      "member_parameters": [
+        3761,
+        4646,
+        1022,
+        1922
+      ],
+      "mse": [
+        1.7970301405762672,
+        1.7953253143256098,
+        1.8014737546079957
+      ],
+      "mae": [
+        0.05317442020295599,
+        0.05287877364821229,
+        0.05145162183615488
+      ],
+      "mean_mse": 1.7979430698366243,
+      "mean_mae": 0.05250160522910772,
+      "public_best_mse": 2.005,
+      "vs_public_ratio": 0.8967297106417079
+    },
+    {
+      "dataset": "CzeLan",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "LowRankSpectralDUETNet",
+        "InvertedChannelFormerNet",
+        "RevINStarChannelMixer"
+      ],
+      "seq_lens": [
+        512,
+        1344,
+        1344,
+        2016
+      ],
+      "parameters": 4988018,
+      "member_parameters": [
+        4455477,
+        77252,
+        101185,
+        354104
+      ],
+      "mse": [
+        0.1661101819994427,
+        0.16239249788337173,
+        0.1684113935680604
+      ],
+      "mae": [
+        0.20843230592041184,
+        0.20447145682073503,
+        0.2102744910367725
+      ],
+      "mean_mse": 0.16563802448362494,
+      "mean_mae": 0.2077260845926398,
+      "public_best_mse": 0.163,
+      "vs_public_ratio": 1.0161841992860425
+    },
+    {
+      "dataset": "CzeLan",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "InvertedChannelFormerNet",
+        "SparseAnnualStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        1344,
+        1344,
+        4128,
+        4128
+      ],
+      "parameters": 1038735,
+      "member_parameters": [
+        81956,
+        110593,
+        361983,
+        484203
+      ],
+      "mse": [
+        0.19997942956532958,
+        0.20300133081052638,
+        0.20021545170864738
+      ],
+      "mae": [
+        0.22965635742324228,
+        0.23134307777781424,
+        0.22904493330501266
+      ],
+      "mean_mse": 0.20106540402816778,
+      "mean_mae": 0.23001478950202306,
+      "public_best_mse": 0.19,
+      "vs_public_ratio": 1.058238968569304
+    },
+    {
+      "dataset": "CzeLan",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "InvertedChannelFormerNet",
+        "RevINStarChannelMixer",
+        "InvertedChannelFormerNet"
+      ],
+      "seq_lens": [
+        1344,
+        1344,
+        2016,
+        2016
+      ],
+      "parameters": 1224222,
+      "member_parameters": [
+        89012,
+        124705,
+        853544,
+        156961
+      ],
+      "mse": [
+        0.21871489451438272,
+        0.21950694827065387,
+        0.2199477316763787
+      ],
+      "mae": [
+        0.25253928212344945,
+        0.25245756993289786,
+        0.2527718924177138
+      ],
+      "mean_mse": 0.2193898581538051,
+      "mean_mae": 0.2525895814913537,
+      "public_best_mse": 0.213,
+      "vs_public_ratio": 1.029999334055423
+    },
+    {
+      "dataset": "CzeLan",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "InvertedChannelFormerNet",
+        "PeriodicLagMultiStarNet",
+        "RevINStarChannelMixer",
+        "InvertedChannelFormerNet"
+      ],
+      "seq_lens": [
+        1344,
+        2016,
+        2016,
+        2016
+      ],
+      "parameters": 2421085,
+      "member_parameters": [
+        162337,
+        411507,
+        1652648,
+        194593
+      ],
+      "mse": [
+        0.22727912460422045,
+        0.22755880750755358,
+        0.22951815145093993
+      ],
+      "mae": [
+        0.26677007351419635,
+        0.2671747036563395,
+        0.26816886515573557
+      ],
+      "mean_mse": 0.22811869452090466,
+      "mean_mae": 0.26737121410875714,
+      "public_best_mse": 0.242,
+      "vs_public_ratio": 0.9426392335574573
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "InvertedChannelFormerNet",
+        "RobustMedianRevINWrappedNet",
+        "SparseEchoSpectralDUETNet",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        504,
+        504,
+        2064,
+        1056
+      ],
+      "parameters": 760984,
+      "member_parameters": [
+        59137,
+        35879,
+        201178,
+        464790
+      ],
+      "mse": [
+        0.35538587022439116,
+        0.35477088887788133,
+        0.36063466819823253
+      ],
+      "mae": [
+        0.3856625442985133,
+        0.3860011414645966,
+        0.3873703011020128
+      ],
+      "mean_mse": 0.356930475766835,
+      "mean_mae": 0.3863446622883742,
+      "public_best_mse": 0.352,
+      "vs_public_ratio": 1.0140070334285085
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 192,
+      "ensemble_size": 2,
+      "families": [
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINWrappedNet"
+      ],
+      "seq_lens": [
+        504,
+        504
+      ],
+      "parameters": 137833,
+      "member_parameters": [
+        97154,
+        40679
+      ],
+      "mse": [
+        0.408217168186865,
+        0.4041750944090255,
+        0.4081423178722479
+      ],
+      "mae": [
+        0.4077559767521136,
+        0.40636167029414005,
+        0.40885340850974133
+      ],
+      "mean_mse": 0.40684486015604615,
+      "mean_mae": 0.407657018518665,
+      "public_best_mse": 0.392,
+      "vs_public_ratio": 1.0378695412144034
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 336,
+      "ensemble_size": 3,
+      "families": [
+        "FrequencyDecomposedRevINNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        512,
+        336,
+        504
+      ],
+      "parameters": 497558,
+      "member_parameters": [
+        213970,
+        113570,
+        170018
+      ],
+      "mse": [
+        0.4269979565504797,
+        0.42454076009084935,
+        0.4280796577401191
+      ],
+      "mae": [
+        0.42483936363844715,
+        0.4229603874031699,
+        0.4241792030556008
+      ],
+      "mean_mse": 0.4265394581271494,
+      "mean_mae": 0.4239929846990726,
+      "public_best_mse": 0.413,
+      "vs_public_ratio": 1.0327831915911607
+    },
+    {
+      "dataset": "ETTh1",
+      "horizon": 720,
+      "ensemble_size": 3,
+      "families": [
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        336,
+        504,
+        2064
+      ],
+      "parameters": 905108,
+      "member_parameters": [
+        243362,
+        364322,
+        297424
+      ],
+      "mse": [
+        0.4396104337564338,
+        0.45914792927199277,
+        0.4539252478894798
+      ],
+      "mae": [
+        0.46090554137637313,
+        0.4743418143447327,
+        0.4680723824264266
+      ],
+      "mean_mse": 0.4508945369726355,
+      "mean_mae": 0.46777324604917747,
+      "public_best_mse": 0.414,
+      "vs_public_ratio": 1.0891172390643369
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "RobustMedianRevINLinearNet",
+        "FrequencyDecomposedRevINNet",
+        "RevINStarChannelMixer"
+      ],
+      "seq_lens": [
+        512,
+        504,
+        336,
+        504
+      ],
+      "parameters": 1001116,
+      "member_parameters": [
+        786792,
+        48578,
+        53570,
+        112176
+      ],
+      "mse": [
+        0.26717456387358984,
+        0.2700471117722388,
+        0.2693690353858481
+      ],
+      "mae": [
+        0.32666139564284435,
+        0.32857543447355897,
+        0.32768530873390583
+      ],
+      "mean_mse": 0.26886357034389224,
+      "mean_mae": 0.32764071295010305,
+      "public_best_mse": 0.27,
+      "vs_public_ratio": 0.9957910012736749
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "RevINStarChannelMixer",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        672,
+        1176,
+        504,
+        504
+      ],
+      "parameters": 581688,
+      "member_parameters": [
+        48548,
+        338832,
+        97154,
+        97154
+      ],
+      "mse": [
+        0.3376564010546893,
+        0.3392683102385031,
+        0.3355466434079617
+      ],
+      "mae": [
+        0.37384337672466844,
+        0.3737678192556747,
+        0.3710808445417244
+      ],
+      "mean_mse": 0.3374904515670514,
+      "mean_mae": 0.3728973468406892,
+      "public_best_mse": 0.331,
+      "vs_public_ratio": 1.0196086150061974
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "RevINStarChannelMixer",
+        "RobustMedianRevINLinearNet",
+        "FrequencyDecomposedRevINNet",
+        "RevINStarChannelMixer"
+      ],
+      "seq_lens": [
+        1176,
+        504,
+        336,
+        504
+      ],
+      "parameters": 1082500,
+      "member_parameters": [
+        517536,
+        170018,
+        146210,
+        248736
+      ],
+      "mse": [
+        0.35792083103355715,
+        0.356943070644587,
+        0.36435106862411987
+      ],
+      "mae": [
+        0.39563674325061265,
+        0.39399650849691153,
+        0.39705290361313894
+      ],
+      "mean_mse": 0.359738323434088,
+      "mean_mae": 0.3955620517868877,
+      "public_best_mse": 0.35,
+      "vs_public_ratio": 1.0278237812402515
+    },
+    {
+      "dataset": "ETTh2",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "RevINStarChannelMixer",
+        "RevINStarChannelMixer",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        720,
+        1176,
+        336,
+        504
+      ],
+      "parameters": 2238340,
+      "member_parameters": [
+        636576,
+        994080,
+        243362,
+        364322
+      ],
+      "mse": [
+        0.37011991635663594,
+        0.3818808789920791,
+        0.377329366522625
+      ],
+      "mae": [
+        0.41533256353104814,
+        0.4229021884184551,
+        0.4192650382005818
+      ],
+      "mean_mse": 0.3764433872904467,
+      "mean_mae": 0.41916659671669504,
+      "public_best_mse": 0.379,
+      "vs_public_ratio": 0.9932543200275638
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "InvertedChannelFormerNet",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        672,
+        2016,
+        6048
+      ],
+      "parameters": 5669000,
+      "member_parameters": [
+        4683045,
+        72385,
+        579601,
+        333969
+      ],
+      "mse": [
+        0.2714645999634598,
+        0.2713875881868508,
+        0.27233786105676083
+      ],
+      "mae": [
+        0.32754518255222104,
+        0.32640870448589565,
+        0.32782437529851033
+      ],
+      "mean_mse": 0.27173001640235717,
+      "mean_mae": 0.32725942077887565,
+      "public_best_mse": 0.279,
+      "vs_public_ratio": 0.9739427111195597
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "InvertedChannelFormerNet",
+        "PeriodicLagMultiStarNet",
+        "InvertedChannelFormerNet"
+      ],
+      "seq_lens": [
+        512,
+        1344,
+        2016,
+        2016
+      ],
+      "parameters": 5344466,
+      "member_parameters": [
+        4756965,
+        114049,
+        327147,
+        146305
+      ],
+      "mse": [
+        0.31517089201070375,
+        0.31720510293500026,
+        0.3170417721920335
+      ],
+      "mae": [
+        0.35356325390463594,
+        0.35546502626775356,
+        0.35476790613603626
+      ],
+      "mean_mse": 0.3164725890459125,
+      "mean_mae": 0.35459872876947524,
+      "public_best_mse": 0.32,
+      "vs_public_ratio": 0.9889768407684766
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "RobustMedianRevINLinearNet",
+        "InvertedChannelFormerNet",
+        "RobustMedianRevINWrappedNet"
+      ],
+      "seq_lens": [
+        512,
+        2016,
+        2016,
+        2016
+      ],
+      "parameters": 5830223,
+      "member_parameters": [
+        4867845,
+        678050,
+        160417,
+        123911
+      ],
+      "mse": [
+        0.3446387101337663,
+        0.3449285581653277,
+        0.3478911217795229
+      ],
+      "mae": [
+        0.37340356131354413,
+        0.3741308409040465,
+        0.3770830179909946
+      ],
+      "mean_mse": 0.34581946335953895,
+      "mean_mae": 0.37487247340286173,
+      "public_best_mse": 0.348,
+      "vs_public_ratio": 0.9937340901136177
+    },
+    {
+      "dataset": "ETTm1",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet",
+        "SparseSpectralGatedDUET",
+        "RobustMedianRevINWrappedNet"
+      ],
+      "seq_lens": [
+        1344,
+        2016,
+        2016,
+        2016
+      ],
+      "parameters": 3652552,
+      "member_parameters": [
+        969122,
+        1452962,
+        1087357,
+        143111
+      ],
+      "mse": [
+        0.39001223683101727,
+        0.3914718545625642,
+        0.40509756539904823
+      ],
+      "mae": [
+        0.401663736366826,
+        0.40389754306738573,
+        0.40725785440105094
+      ],
+      "mean_mse": 0.39552721893087656,
+      "mean_mae": 0.40427304461175423,
+      "public_best_mse": 0.405,
+      "vs_public_ratio": 0.9766104171132753
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        512,
+        672,
+        1344,
+        2016
+      ],
+      "parameters": 5070699,
+      "member_parameters": [
+        4683045,
+        64706,
+        129218,
+        193730
+      ],
+      "mse": [
+        0.15741677996134548,
+        0.15523480097715991,
+        0.15604346133172128
+      ],
+      "mae": [
+        0.24447033036397767,
+        0.24301527186255414,
+        0.24455563409365452
+      ],
+      "mean_mse": 0.15623168075674224,
+      "mean_mae": 0.2440137454400621,
+      "public_best_mse": 0.16,
+      "vs_public_ratio": 0.976448004729639
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "FrequencyDecomposedRevINNet",
+        "RevINStarChannelMixer",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        512,
+        768,
+        1344,
+        2016
+      ],
+      "parameters": 5721001,
+      "member_parameters": [
+        4756965,
+        194738,
+        381840,
+        387458
+      ],
+      "mse": [
+        0.21131628709240854,
+        0.20959679787203575,
+        0.21115025613039617
+      ],
+      "mae": [
+        0.283250634946615,
+        0.28233125454058167,
+        0.28225742328600917
+      ],
+      "mean_mse": 0.21068778036494681,
+      "mean_mae": 0.2826131042577353,
+      "public_best_mse": 0.214,
+      "vs_public_ratio": 0.9845223381539571
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "FrequencyDecomposedRevINNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        512,
+        768,
+        2016,
+        2016
+      ],
+      "parameters": 1716790,
+      "member_parameters": [
+        48160,
+        312530,
+        678050,
+        678050
+      ],
+      "mse": [
+        0.258577469904131,
+        0.26035303100019125,
+        0.2610475130156236
+      ],
+      "mae": [
+        0.31692693369146374,
+        0.31668331650522563,
+        0.31839607659184804
+      ],
+      "mean_mse": 0.2599926713066486,
+      "mean_mae": 0.3173354422628458,
+      "public_best_mse": 0.267,
+      "vs_public_ratio": 0.9737553232458749
+    },
+    {
+      "dataset": "ETTm2",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "FrequencyDecomposedRevINNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        512,
+        768,
+        1344,
+        2016
+      ],
+      "parameters": 3115702,
+      "member_parameters": [
+        66976,
+        626642,
+        969122,
+        1452962
+      ],
+      "mse": [
+        0.337710684407178,
+        0.3379127488816185,
+        0.33434575238598274
+      ],
+      "mae": [
+        0.3674132435633235,
+        0.3673192297238547,
+        0.36645716244986043
+      ],
+      "mean_mse": 0.3366563952249264,
+      "mean_mae": 0.3670632119123462,
+      "public_best_mse": 0.348,
+      "vs_public_ratio": 0.9674034345543863
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "SparseAnnualStarV2Net",
+        "SparseAnnualStarV2Net",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        512,
+        9072,
+        17520,
+        9120
+      ],
+      "parameters": 13023830,
+      "member_parameters": [
+        12078506,
+        393415,
+        331513,
+        220396
+      ],
+      "mse": [
+        0.12075893267729511,
+        0.1205271558228313,
+        0.12105293604576368
+      ],
+      "mae": [
+        0.21515730929158675,
+        0.21458623623917428,
+        0.21505935560042405
+      ],
+      "mean_mse": 0.12077967484863003,
+      "mean_mae": 0.21493430037706168,
+      "public_best_mse": 0.128,
+      "vs_public_ratio": 0.9435912097549221
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualStarV2Net",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        512,
+        9072,
+        9072,
+        9120
+      ],
+      "parameters": 13255162,
+      "member_parameters": [
+        12177098,
+        415503,
+        427261,
+        235300
+      ],
+      "mse": [
+        0.13746028490457976,
+        0.13736376307973433,
+        0.13717241765506416
+      ],
+      "mae": [
+        0.23127096874870817,
+        0.23099700130934178,
+        0.2308254594825785
+      ],
+      "mean_mse": 0.13733215521312608,
+      "mean_mae": 0.23103114318020948,
+      "public_best_mse": 0.145,
+      "vs_public_ratio": 0.9471183118146627
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualStarV2Net",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        512,
+        9072,
+        9072,
+        9120
+      ],
+      "parameters": 13666362,
+      "member_parameters": [
+        12324986,
+        456023,
+        476997,
+        408356
+      ],
+      "mse": [
+        0.14644106363505321,
+        0.14836595154841564,
+        0.15004373522372055
+      ],
+      "mae": [
+        0.24322966347007735,
+        0.24455485439846375,
+        0.24771124802343594
+      ],
+      "mean_mse": 0.14828358346906315,
+      "mean_mae": 0.2451652552973257,
+      "public_best_mse": 0.161,
+      "vs_public_ratio": 0.9210160463916965
+    },
+    {
+      "dataset": "Electricity",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "SparseAnnualStarV2Net",
+        "SparseAnnualStarV2Net",
+        "SparseAnnualStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        9072,
+        9072,
+        9120,
+        9120
+      ],
+      "parameters": 2376810,
+      "member_parameters": [
+        609477,
+        608835,
+        546993,
+        611505
+      ],
+      "mse": [
+        0.1710834868540012,
+        0.1659099161685108,
+        0.17310166760813692
+      ],
+      "mae": [
+        0.27174905593129595,
+        0.26498540811038146,
+        0.2722489723213957
+      ],
+      "mean_mse": 0.1700316902102163,
+      "mean_mae": 0.2696611454543577,
+      "public_best_mse": 0.193,
+      "vs_public_ratio": 0.8809932135244368
+    },
+    {
+      "dataset": "Exchange",
+      "horizon": 96,
+      "ensemble_size": 2,
+      "families": [
+        "CausalFIRWrappedNet",
+        "CausalFIRWrappedNet"
+      ],
+      "seq_lens": [
+        96,
+        96
+      ],
+      "parameters": 73039,
+      "member_parameters": [
+        55409,
+        17630
+      ],
+      "mse": [
+        0.08333492783355856,
+        0.08247632781531346,
+        0.0819849281608967
+      ],
+      "mae": [
+        0.19963987923775128,
+        0.19847644873771214,
+        0.19860170008064523
+      ],
+      "mean_mse": 0.08259872793658957,
+      "mean_mae": 0.19890600935203623,
+      "public_best_mse": 0.079,
+      "vs_public_ratio": 1.045553518184678
+    },
+    {
+      "dataset": "Exchange",
+      "horizon": 192,
+      "ensemble_size": 3,
+      "families": [
+        "CausalFIRWrappedNet",
+        "CausalFIRWrappedNet",
+        "CausalFIRWrappedNet"
+      ],
+      "seq_lens": [
+        96,
+        96,
+        336
+      ],
+      "parameters": 184032,
+      "member_parameters": [
+        61649,
+        30014,
+        92369
+      ],
+      "mse": [
+        0.17710141408902552,
+        0.17527183490584922,
+        0.17583591182335487
+      ],
+      "mae": [
+        0.29814150531071043,
+        0.29643395073379863,
+        0.2970157222485
+      ],
+      "mean_mse": 0.1760697202727432,
+      "mean_mae": 0.297197059431003,
+      "public_best_mse": 0.158,
+      "vs_public_ratio": 1.114365318181919
+    },
+    {
+      "dataset": "Exchange",
+      "horizon": 336,
+      "ensemble_size": 3,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "CausalFIRWrappedNet",
+        "CausalFIRWrappedNet"
+      ],
+      "seq_lens": [
+        96,
+        96,
+        96
+      ],
+      "parameters": 1039631,
+      "member_parameters": [
+        874682,
+        85538,
+        79411
+      ],
+      "mse": [
+        0.3470437522636355,
+        0.3489281162188492,
+        0.3543114352318098
+      ],
+      "mae": [
+        0.4239761382866158,
+        0.42632964995358297,
+        0.4295498106881403
+      ],
+      "mean_mse": 0.3500944345714315,
+      "mean_mae": 0.426618532976113,
+      "public_best_mse": 0.294,
+      "vs_public_ratio": 1.1907973965014678
+    },
+    {
+      "dataset": "Exchange",
+      "horizon": 720,
+      "ensemble_size": 2,
+      "families": [
+        "CausalFIRWrappedNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        96,
+        96
+      ],
+      "parameters": 98127,
+      "member_parameters": [
+        98126,
+        1
+      ],
+      "mse": [
+        1.0511735152423622,
+        0.8125868260713116,
+        1.073225786859556
+      ],
+      "mae": [
+        0.776852732021186,
+        0.6795330857257976,
+        0.7854772971013105
+      ],
+      "mean_mse": 0.9789953760577433,
+      "mean_mae": 0.7472877049494314,
+      "public_best_mse": 0.578,
+      "vs_public_ratio": 1.69376362639748
+    },
+    {
+      "dataset": "FRED_MD",
+      "horizon": 24,
+      "ensemble_size": 2,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        36,
+        36
+      ],
+      "parameters": 228224,
+      "member_parameters": [
+        228223,
+        1
+      ],
+      "mse": [
+        22.16155225289615,
+        23.485221330258742,
+        24.128903764863963
+      ],
+      "mae": [
+        0.7897979574662889,
+        0.8013080094820487,
+        0.7964138887671223
+      ],
+      "mean_mse": 23.258559116006285,
+      "mean_mae": 0.7958399519051533,
+      "public_best_mse": 24.623,
+      "vs_public_ratio": 0.9445867325673672
+    },
+    {
+      "dataset": "FRED_MD",
+      "horizon": 36,
+      "ensemble_size": 3,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        36,
+        36,
+        36
+      ],
+      "parameters": 231321,
+      "member_parameters": [
+        231319,
+        1,
+        1
+      ],
+      "mse": [
+        42.386540023294884,
+        39.49254941898581,
+        41.13216997784178
+      ],
+      "mae": [
+        1.0905727327545696,
+        1.0649698747372096,
+        1.0732064322900057
+      ],
+      "mean_mse": 41.00375314004082,
+      "mean_mae": 1.0762496799272616,
+      "public_best_mse": 46.743,
+      "vs_public_ratio": 0.87721697666048
+    },
+    {
+      "dataset": "FRED_MD",
+      "horizon": 48,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "parameters": 234418,
+      "member_parameters": [
+        234415,
+        1,
+        1,
+        1
+      ],
+      "mse": [
+        68.05470698496308,
+        68.459464793702,
+        64.11309806018521
+      ],
+      "mae": [
+        1.3781638551857873,
+        1.384049204311419,
+        1.3462227019579616
+      ],
+      "mean_mse": 66.8757566129501,
+      "mean_mae": 1.3694785871517225,
+      "public_best_mse": 72.514,
+      "vs_public_ratio": 0.922246140234301
+    },
+    {
+      "dataset": "FRED_MD",
+      "horizon": 60,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "parameters": 237514,
+      "member_parameters": [
+        237511,
+        1,
+        1,
+        1
+      ],
+      "mse": [
+        95.84126752775241,
+        91.81617128558793,
+        93.94322104719973
+      ],
+      "mae": [
+        1.6405504909764774,
+        1.6178452354174144,
+        1.6303340633490102
+      ],
+      "mean_mse": 93.86688662018003,
+      "mean_mae": 1.6295765965809674,
+      "public_best_mse": 90.622,
+      "vs_public_ratio": 1.0358068307936266
+    },
+    {
+      "dataset": "ILI",
+      "horizon": 24,
+      "ensemble_size": 4,
+      "families": [
+        "RobustMedianRevINStarNet",
+        "SparseEchoSpectralDUETNet",
+        "MultiRateNHitsEchoNet",
+        "MultiRateNHitsEchoNet"
+      ],
+      "seq_lens": [
+        112,
+        268,
+        268,
+        268
+      ],
+      "parameters": 229288,
+      "member_parameters": [
+        40363,
+        26900,
+        81012,
+        81013
+      ],
+      "mse": [
+        1.742019548933432,
+        1.6692608341620545,
+        1.6416871832372293
+      ],
+      "mae": [
+        0.8182507529783035,
+        0.8001577460565387,
+        0.7906444309309091
+      ],
+      "mean_mse": 1.6843225221109053,
+      "mean_mae": 0.803017643321917,
+      "public_best_mse": 1.577,
+      "vs_public_ratio": 1.0680548650037447
+    },
+    {
+      "dataset": "ILI",
+      "horizon": 36,
+      "ensemble_size": 3,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "RobustMedianRevINStarNet",
+        "RobustMedianRevINStarNet"
+      ],
+      "seq_lens": [
+        104,
+        112,
+        112
+      ],
+      "parameters": 1776838,
+      "member_parameters": [
+        1693773,
+        41551,
+        41514
+      ],
+      "mse": [
+        1.8609755415938223,
+        1.8287453662549709,
+        1.7270723085049067
+      ],
+      "mae": [
+        0.885930794266123,
+        0.8688804989267185,
+        0.8232229151946882
+      ],
+      "mean_mse": 1.8055977387845665,
+      "mean_mae": 0.8593447361291765,
+      "public_best_mse": 1.596,
+      "vs_public_ratio": 1.1313269040003548
+    },
+    {
+      "dataset": "ILI",
+      "horizon": 48,
+      "ensemble_size": 4,
+      "families": [
+        "RobustMedianRevINStarNet",
+        "RobustMedianRevINStarNet",
+        "MultiRateNHitsEchoNet",
+        "MultiRateNHitsEchoNet"
+      ],
+      "seq_lens": [
+        112,
+        208,
+        268,
+        268
+      ],
+      "parameters": 267702,
+      "member_parameters": [
+        42690,
+        50915,
+        87048,
+        87049
+      ],
+      "mse": [
+        2.0599853898688023,
+        1.878579605199639,
+        1.8329597646269502
+      ],
+      "mae": [
+        0.9303928417020254,
+        0.8721963623211029,
+        0.8522520830384444
+      ],
+      "mean_mse": 1.9238415865651306,
+      "mean_mae": 0.8849470956871909,
+      "public_best_mse": 1.632,
+      "vs_public_ratio": 1.1788245015717713
+    },
+    {
+      "dataset": "ILI",
+      "horizon": 60,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "ExactOUMeanReversionMixer",
+        "RobustMedianRevINStarNet",
+        "MultiRateNHitsEchoNet"
+      ],
+      "seq_lens": [
+        104,
+        156,
+        260,
+        268
+      ],
+      "parameters": 1882100,
+      "member_parameters": [
+        1703037,
+        31644,
+        57095,
+        90324
+      ],
+      "mse": [
+        2.067483137808792,
+        2.011794836282038,
+        2.0186686574567565
+      ],
+      "mae": [
+        0.9384797996767533,
+        0.9181425190071458,
+        0.9259107228888691
+      ],
+      "mean_mse": 2.032648877182529,
+      "mean_mae": 0.9275110138575894,
+      "public_best_mse": 1.66,
+      "vs_public_ratio": 1.224487275411162
+    },
+    {
+      "dataset": "METR_LA",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "InvertedChannelFormerNet",
+        "InvertedChannelFormerNet",
+        "HurdleMaskedPeriodicLagNet",
+        "HurdleMaskedSparseLagNet"
+      ],
+      "seq_lens": [
+        336,
+        864,
+        2016,
+        10080
+      ],
+      "parameters": 1280047,
+      "member_parameters": [
+        48289,
+        65185,
+        576695,
+        589878
+      ],
+      "mse": [
+        0.9820527818041556,
+        0.9818221669242474,
+        0.9733596414713559
+      ],
+      "mae": [
+        0.5943418857872701,
+        0.5963329882528936,
+        0.5879166164784161
+      ],
+      "mean_mse": 0.9790781967332529,
+      "mean_mae": 0.5928638301728599,
+      "public_best_mse": 0.986,
+      "vs_public_ratio": 0.9929799155509664
+    },
+    {
+      "dataset": "METR_LA",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "HurdleMaskedSparseLagNet",
+        "HurdleMaskedSparseLagNet",
+        "HurdleMaskedSparseLagNet"
+      ],
+      "seq_lens": [
+        512,
+        12096,
+        12096,
+        10080
+      ],
+      "parameters": 6196235,
+      "member_parameters": [
+        3467559,
+        651511,
+        1038583,
+        1038582
+      ],
+      "mse": [
+        1.1419914255435863,
+        1.143719625902074,
+        1.1557603640981948
+      ],
+      "mae": [
+        0.6183409494359542,
+        0.630110435986975,
+        0.6339206200833131
+      ],
+      "mean_mse": 1.1471571385146184,
+      "mean_mae": 0.6274573351687475,
+      "public_best_mse": 1.147,
+      "vs_public_ratio": 1.000136999576825
+    },
+    {
+      "dataset": "METR_LA",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "HurdleMaskedPeriodicLagNet",
+        "HurdleMaskedSparseLagNet",
+        "HurdleMaskedSparseLagNet"
+      ],
+      "seq_lens": [
+        512,
+        864,
+        12096,
+        12096
+      ],
+      "parameters": 5945240,
+      "member_parameters": [
+        3541575,
+        476947,
+        795687,
+        1131031
+      ],
+      "mse": [
+        1.260887243168827,
+        1.2442607003306614,
+        1.2409187100347638
+      ],
+      "mae": [
+        0.6820298168198026,
+        0.672554426768084,
+        0.656587122511799
+      ],
+      "mean_mse": 1.2486888845114175,
+      "mean_mae": 0.6703904553665618,
+      "public_best_mse": 1.238,
+      "vs_public_ratio": 1.0086339939510642
+    },
+    {
+      "dataset": "METR_LA",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "HurdleMaskedPeriodicLagNet",
+        "HurdleMaskedSparseLagNet",
+        "HurdleMaskedSparseLagNet",
+        "HurdleMaskedSparseLagNet"
+      ],
+      "seq_lens": [
+        864,
+        12096,
+        12096,
+        12096
+      ],
+      "parameters": 4468584,
+      "member_parameters": [
+        671251,
+        990487,
+        1377559,
+        1429287
+      ],
+      "mse": [
+        1.4631649035703012,
+        1.470270816751214,
+        1.4427100198876417
+      ],
+      "mae": [
+        0.7086021520712144,
+        0.7009279589752804,
+        0.6885257930737442
+      ],
+      "mean_mse": 1.4587152467363855,
+      "mean_mae": 0.6993519680400796,
+      "public_best_mse": 1.41,
+      "vs_public_ratio": 1.0345498203804153
+    },
+    {
+      "dataset": "NASDAQ",
+      "horizon": 24,
+      "ensemble_size": 4,
+      "families": [
+        "ExactOUMeanReversionMixer",
+        "RevINInvertedMahalanobisFormer",
+        "CausalFIRMartingaleNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        104,
+        104,
+        104,
+        104
+      ],
+      "parameters": 70857,
+      "member_parameters": [
+        19108,
+        51747,
+        1,
+        1
+      ],
+      "mse": [
+        0.43535417543439703,
+        0.44918634908412425,
+        0.4433052018587273
+      ],
+      "mae": [
+        0.43781209126828163,
+        0.44906931048946874,
+        0.4403122517765034
+      ],
+      "mean_mse": 0.44261524212574954,
+      "mean_mae": 0.4423978845114179,
+      "public_best_mse": 0.516,
+      "vs_public_ratio": 0.8577814769878866
+    },
+    {
+      "dataset": "NASDAQ",
+      "horizon": 36,
+      "ensemble_size": 4,
+      "families": [
+        "RevINInvertedMahalanobisFormer",
+        "CausalFIRMartingaleNet",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        104,
+        104,
+        104,
+        104
+      ],
+      "parameters": 52530,
+      "member_parameters": [
+        52527,
+        1,
+        1,
+        1
+      ],
+      "mse": [
+        0.7601972565958418,
+        0.7770903626740812,
+        0.7684433382958364
+      ],
+      "mae": [
+        0.5894879229906824,
+        0.5950276186071592,
+        0.589997598567426
+      ],
+      "mean_mse": 0.7685769858552531,
+      "mean_mae": 0.5915043800550892,
+      "public_best_mse": 0.691,
+      "vs_public_ratio": 1.1122677074605691
+    },
+    {
+      "dataset": "NASDAQ",
+      "horizon": 48,
+      "ensemble_size": 4,
+      "families": [
+        "RevINInvertedMahalanobisFormer",
+        "CausalFIRMartingaleNet",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        104,
+        104,
+        104,
+        104
+      ],
+      "parameters": 53310,
+      "member_parameters": [
+        53307,
+        1,
+        1,
+        1
+      ],
+      "mse": [
+        1.2213550348666031,
+        1.2402871016955914,
+        1.2105064254926556
+      ],
+      "mae": [
+        0.7494455313986972,
+        0.755746851298352,
+        0.7466355397433306
+      ],
+      "mean_mse": 1.22404952068495,
+      "mean_mae": 0.7506093074801266,
+      "public_best_mse": 0.989,
+      "vs_public_ratio": 1.2376638227350354
+    },
+    {
+      "dataset": "NASDAQ",
+      "horizon": 60,
+      "ensemble_size": 4,
+      "families": [
+        "RevINInvertedMahalanobisFormer",
+        "CausalFIRMartingaleNet",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        104,
+        52,
+        104,
+        104
+      ],
+      "parameters": 54090,
+      "member_parameters": [
+        54087,
+        1,
+        1,
+        1
+      ],
+      "mse": [
+        1.508376613195114,
+        1.5295946971103371,
+        1.5190765628127187
+      ],
+      "mae": [
+        0.8320612682699902,
+        0.837055071968755,
+        0.8340091391781913
+      ],
+      "mean_mse": 1.5190159577060567,
+      "mean_mae": 0.8343751598056455,
+      "public_best_mse": 1.119,
+      "vs_public_ratio": 1.3574762803450016
+    },
+    {
+      "dataset": "NN5",
+      "horizon": 24,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagGraphFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualGraphFormerNet"
+      ],
+      "seq_lens": [
+        104,
+        70,
+        399,
+        399
+      ],
+      "parameters": 1279278,
+      "member_parameters": [
+        372853,
+        299097,
+        303775,
+        303553
+      ],
+      "mse": [
+        0.6292391564561546,
+        0.6274456428616967,
+        0.6302949779834828
+      ],
+      "mae": [
+        0.5191061596617755,
+        0.5175290106467105,
+        0.5195096661441388
+      ],
+      "mean_mse": 0.6289932591004447,
+      "mean_mae": 0.5187149454842083,
+      "public_best_mse": 0.719,
+      "vs_public_ratio": 0.8748167720451248
+    },
+    {
+      "dataset": "NN5",
+      "horizon": 36,
+      "ensemble_size": 2,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        104,
+        399
+      ],
+      "parameters": 559962,
+      "member_parameters": [
+        375949,
+        184013
+      ],
+      "mse": [
+        0.5838082623670426,
+        0.582187021095334,
+        0.5863069073110518
+      ],
+      "mae": [
+        0.5079416527142564,
+        0.5068855190336164,
+        0.5103396693344513
+      ],
+      "mean_mse": 0.5841007302578095,
+      "mean_mae": 0.5083889470274414,
+      "public_best_mse": 0.649,
+      "vs_public_ratio": 0.9000011252046372
+    },
+    {
+      "dataset": "NN5",
+      "horizon": 48,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagGraphFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        104,
+        112,
+        399,
+        399
+      ],
+      "parameters": 1190718,
+      "member_parameters": [
+        379045,
+        312077,
+        311647,
+        187949
+      ],
+      "mse": [
+        0.5520797650320979,
+        0.5522188638302884,
+        0.5509426200273496
+      ],
+      "mae": [
+        0.499400021136902,
+        0.498374351706454,
+        0.49688427240890765
+      ],
+      "mean_mse": 0.5517470829632453,
+      "mean_mae": 0.4982195484174212,
+      "public_best_mse": 0.616,
+      "vs_public_ratio": 0.8956933164987748
+    },
+    {
+      "dataset": "NN5",
+      "horizon": 60,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagGraphFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        104,
+        70,
+        399,
+        399
+      ],
+      "parameters": 1195684,
+      "member_parameters": [
+        382141,
+        306297,
+        315361,
+        191885
+      ],
+      "mse": [
+        0.5484562512934641,
+        0.5382640553126816,
+        0.5421004939359462
+      ],
+      "mae": [
+        0.49985982817183117,
+        0.493176593729284,
+        0.4955062346452595
+      ],
+      "mean_mse": 0.542940266847364,
+      "mean_mae": 0.49618088551545825,
+      "public_best_mse": 0.599,
+      "vs_public_ratio": 0.9064111299622103
+    },
+    {
+      "dataset": "NYSE",
+      "horizon": 24,
+      "ensemble_size": 2,
+      "families": [
+        "CausalFIRMartingaleNet",
+        "CausalFIRWrappedNet"
+      ],
+      "seq_lens": [
+        36,
+        36
+      ],
+      "parameters": 4902,
+      "member_parameters": [
+        1,
+        4901
+      ],
+      "mse": [
+        0.25837044721331454,
+        0.24695073466770165,
+        0.24142397619385716
+      ],
+      "mae": [
+        0.3094791152382362,
+        0.30120148033179645,
+        0.29737778878528154
+      ],
+      "mean_mse": 0.24891505269162445,
+      "mean_mae": 0.30268612811843804,
+      "public_best_mse": 0.159,
+      "vs_public_ratio": 1.5655034760479525
+    },
+    {
+      "dataset": "NYSE",
+      "horizon": 36,
+      "ensemble_size": 4,
+      "families": [
+        "MultiScaleCycleRevINNet",
+        "CausalFIRMartingaleNet",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "parameters": 5958,
+      "member_parameters": [
+        5955,
+        1,
+        1,
+        1
+      ],
+      "mse": [
+        0.3118492548408311,
+        0.31157319739859446,
+        0.3113108352367429
+      ],
+      "mae": [
+        0.34549699966872144,
+        0.34499635746260904,
+        0.3429795307291465
+      ],
+      "mean_mse": 0.31157776249205615,
+      "mean_mae": 0.344490962620159,
+      "public_best_mse": 0.289,
+      "vs_public_ratio": 1.0781237456472532
+    },
+    {
+      "dataset": "NYSE",
+      "horizon": 48,
+      "ensemble_size": 3,
+      "families": [
+        "CausalFIRMartingaleNet",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        104,
+        36,
+        36
+      ],
+      "parameters": 3,
+      "member_parameters": [
+        1,
+        1,
+        1
+      ],
+      "mse": [
+        0.4638860200883072,
+        0.4638860200883072,
+        0.4638860200883072
+      ],
+      "mae": [
+        0.42427931046590034,
+        0.42427931046590034,
+        0.42427931046590034
+      ],
+      "mean_mse": 0.4638860200883072,
+      "mean_mae": 0.42427931046590034,
+      "public_best_mse": 0.464,
+      "vs_public_ratio": 0.9997543536385931
+    },
+    {
+      "dataset": "NYSE",
+      "horizon": 60,
+      "ensemble_size": 4,
+      "families": [
+        "MultiScaleCycleRevINNet",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet",
+        "CausalFIREmpiricalBayesDriftNet"
+      ],
+      "seq_lens": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "parameters": 7686,
+      "member_parameters": [
+        7683,
+        1,
+        1,
+        1
+      ],
+      "mse": [
+        0.6383311147233881,
+        0.6379574049938995,
+        0.6383297512359827
+      ],
+      "mae": [
+        0.5111208928410576,
+        0.5107075314699481,
+        0.5111267322342536
+      ],
+      "mean_mse": 0.6382060903177568,
+      "mean_mae": 0.510985052181753,
+      "public_best_mse": 0.631,
+      "vs_public_ratio": 1.0114201114386003
+    },
+    {
+      "dataset": "PEMS04",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagMultiStarNet",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        2016,
+        4032,
+        6336
+      ],
+      "parameters": 14152920,
+      "member_parameters": [
+        12079407,
+        417285,
+        1015449,
+        640779
+      ],
+      "mse": [
+        0.09470579334181128,
+        0.09518809454773032,
+        0.09406740834256366
+      ],
+      "mae": [
+        0.18740802454082733,
+        0.18787505997904166,
+        0.1869917286054104
+      ],
+      "mean_mse": 0.09465376541070175,
+      "mean_mae": 0.18742493770842647,
+      "public_best_mse": 0.102,
+      "vs_public_ratio": 0.927978092261782
+    },
+    {
+      "dataset": "PEMS04",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagGraphFormerNet",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        2016,
+        4032,
+        6336
+      ],
+      "parameters": 14567114,
+      "member_parameters": [
+        12177903,
+        628259,
+        1061673,
+        699279
+      ],
+      "mse": [
+        0.10362283641943835,
+        0.10568014499228864,
+        0.10375458995406243
+      ],
+      "mae": [
+        0.19381791568041698,
+        0.1950247989534458,
+        0.19487921619881748
+      ],
+      "mean_mse": 0.10435252378859648,
+      "mean_mae": 0.19457397694422676,
+      "public_best_mse": 0.116,
+      "vs_public_ratio": 0.8995907223154869
+    },
+    {
+      "dataset": "PEMS04",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "MultiWeekLagStarV2Net",
+        "MultiWeekLagStarV2Net",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        512,
+        2016,
+        4032,
+        6336
+      ],
+      "parameters": 15417925,
+      "member_parameters": [
+        12325647,
+        743897,
+        1131907,
+        1216474
+      ],
+      "mse": [
+        0.11031047813567038,
+        0.10780796106851337,
+        0.10839085343452595
+      ],
+      "mae": [
+        0.1999503373307343,
+        0.198518857213106,
+        0.1995622706539824
+      ],
+      "mean_mse": 0.1088364308795699,
+      "mean_mae": 0.19934382173260756,
+      "public_best_mse": 0.119,
+      "vs_public_ratio": 0.9145918561308396
+    },
+    {
+      "dataset": "PEMS04",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "HorizonGatedOrthoDualTower",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        512,
+        4032,
+        6336
+      ],
+      "parameters": 15264777,
+      "member_parameters": [
+        12719631,
+        208294,
+        1315997,
+        1020855
+      ],
+      "mse": [
+        0.1198287485451805,
+        0.11888677043707144,
+        0.11506322238107757
+      ],
+      "mae": [
+        0.20965032301807737,
+        0.2094568363224549,
+        0.20694667396498742
+      ],
+      "mean_mse": 0.11792624712110983,
+      "mean_mae": 0.2086846111018399,
+      "public_best_mse": 0.135,
+      "vs_public_ratio": 0.8735277564526653
+    },
+    {
+      "dataset": "PEMS08",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "InvertedChannelFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        2016,
+        9072,
+        9072
+      ],
+      "parameters": 13203400,
+      "member_parameters": [
+        12079133,
+        100865,
+        577215,
+        446187
+      ],
+      "mse": [
+        0.12091070271005634,
+        0.12636167729378958,
+        0.12766450561125428
+      ],
+      "mae": [
+        0.18531252349805533,
+        0.18427712733058682,
+        0.1866765342774177
+      ],
+      "mean_mse": 0.12497896187170007,
+      "mean_mae": 0.18542206170201994,
+      "public_best_mse": 0.172,
+      "vs_public_ratio": 0.7266218713470936
+    },
+    {
+      "dataset": "PEMS08",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        4032,
+        9072,
+        9072
+      ],
+      "parameters": 14378823,
+      "member_parameters": [
+        12177629,
+        1060780,
+        635721,
+        504693
+      ],
+      "mse": [
+        0.16286760770926403,
+        0.1567782497436671,
+        0.15806987864782596
+      ],
+      "mae": [
+        0.19598124944708334,
+        0.19602023010159425,
+        0.19428093043699435
+      ],
+      "mean_mse": 0.15923857870025238,
+      "mean_mae": 0.19542746999522398,
+      "public_best_mse": 0.239,
+      "vs_public_ratio": 0.6662702037667464
+    },
+    {
+      "dataset": "PEMS08",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualGraphFormerNet"
+      ],
+      "seq_lens": [
+        336,
+        4032,
+        9072,
+        9072
+      ],
+      "parameters": 14090814,
+      "member_parameters": [
+        11513661,
+        1130263,
+        723445,
+        723445
+      ],
+      "mse": [
+        0.17354593284085545,
+        0.17451081971613147,
+        0.16275364762705016
+      ],
+      "mae": [
+        0.20018942141442428,
+        0.19988575146394388,
+        0.19935101277504608
+      ],
+      "mean_mse": 0.17027013339467903,
+      "mean_mae": 0.19980872855113807,
+      "public_best_mse": 0.263,
+      "vs_public_ratio": 0.6474149558733042
+    },
+    {
+      "dataset": "PEMS08",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "LowRankSpectralDUETNet",
+        "PeriodicLagMultiStarNet",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        864,
+        2016,
+        6336
+      ],
+      "parameters": 14437399,
+      "member_parameters": [
+        12719357,
+        61976,
+        636444,
+        1019622
+      ],
+      "mse": [
+        0.19476927461142743,
+        0.19448986880473054,
+        0.19539522179267665
+      ],
+      "mae": [
+        0.21619277318035496,
+        0.2132536418151954,
+        0.21533379636384717
+      ],
+      "mean_mse": 0.19488478840294488,
+      "mean_mae": 0.21492673711979918,
+      "public_best_mse": 0.284,
+      "vs_public_ratio": 0.6862140436723412
+    },
+    {
+      "dataset": "PEMS_BAY",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagGraphFormerNet",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        336,
+        4032,
+        4032,
+        17136
+      ],
+      "parameters": 6042262,
+      "member_parameters": [
+        3667097,
+        909839,
+        1016261,
+        449065
+      ],
+      "mse": [
+        0.36409762177101407,
+        0.363412047826971,
+        0.3657953093559952
+      ],
+      "mae": [
+        0.27687073957378483,
+        0.2765912871282313,
+        0.27736233619209477
+      ],
+      "mean_mse": 0.3644349929846601,
+      "mean_mae": 0.27694145429803696,
+      "public_best_mse": 0.435,
+      "vs_public_ratio": 0.8377815930681841
+    },
+    {
+      "dataset": "PEMS_BAY",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualStarV2Net",
+        "SparseAnnualGraphFormerNet"
+      ],
+      "seq_lens": [
+        512,
+        4032,
+        20448,
+        24480
+      ],
+      "parameters": 6377434,
+      "member_parameters": [
+        4123097,
+        1061835,
+        701807,
+        490695
+      ],
+      "mse": [
+        0.3904295526165797,
+        0.3908715953360577,
+        0.389570742218005
+      ],
+      "mae": [
+        0.28754909900982206,
+        0.28718074955977935,
+        0.28582569109919215
+      ],
+      "mean_mse": 0.3902906300568808,
+      "mean_mae": 0.2868518465562645,
+      "public_best_mse": 0.47,
+      "vs_public_ratio": 0.8304055958657038
+    },
+    {
+      "dataset": "PEMS_BAY",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualStarV2Net",
+        "SparseAnnualGraphFormerNet"
+      ],
+      "seq_lens": [
+        512,
+        4032,
+        20448,
+        24480
+      ],
+      "parameters": 6687520,
+      "member_parameters": [
+        4197257,
+        1131473,
+        789555,
+        569235
+      ],
+      "mse": [
+        0.4083082787818202,
+        0.4066655958218741,
+        0.406582105464763
+      ],
+      "mae": [
+        0.29367184879109764,
+        0.2930270784299975,
+        0.29356861767367254
+      ],
+      "mean_mse": 0.40718532668948576,
+      "mean_mae": 0.29342251496492255,
+      "public_best_mse": 0.495,
+      "vs_public_ratio": 0.8225966195747187
+    },
+    {
+      "dataset": "PEMS_BAY",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "MultiWeekLagStarV2Net",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualGraphFormerNet"
+      ],
+      "seq_lens": [
+        512,
+        4032,
+        17136,
+        24480
+      ],
+      "parameters": 7266856,
+      "member_parameters": [
+        4395017,
+        1316827,
+        776497,
+        778515
+      ],
+      "mse": [
+        0.4280692698032917,
+        0.42619396283633465,
+        0.4263804155163233
+      ],
+      "mae": [
+        0.3086746702727041,
+        0.30475948741034337,
+        0.3053252211692736
+      ],
+      "mean_mse": 0.4268812160519832,
+      "mean_mae": 0.306253126284107,
+      "public_best_mse": 0.564,
+      "vs_public_ratio": 0.7568815887446512
+    },
+    {
+      "dataset": "Solar",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "InvertedChannelFormerNet",
+        "RevINStarChannelMixer",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        720,
+        1008,
+        9072
+      ],
+      "parameters": 8048126,
+      "member_parameters": [
+        7390010,
+        51425,
+        193076,
+        413615
+      ],
+      "mse": [
+        0.15595375734276634,
+        0.15865561649050608,
+        0.16413440099108245
+      ],
+      "mae": [
+        0.21304268382081445,
+        0.21447276403557178,
+        0.21958142416474286
+      ],
+      "mean_mse": 0.15958125827478495,
+      "mean_mae": 0.21569895734037636,
+      "public_best_mse": 0.167,
+      "vs_public_ratio": 0.9555763968549996
+    },
+    {
+      "dataset": "Solar",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "MultiScalePatchMixerNet",
+        "InvertedChannelFormerNet",
+        "RevINStarChannelMixer"
+      ],
+      "seq_lens": [
+        512,
+        720,
+        720,
+        1008
+      ],
+      "parameters": 3386303,
+      "member_parameters": [
+        2962778,
+        69680,
+        57761,
+        296084
+      ],
+      "mse": [
+        0.17263613949074288,
+        0.1734348108181451,
+        0.17000385706667803
+      ],
+      "mae": [
+        0.2327247249443862,
+        0.23227767677866512,
+        0.23169374616477337
+      ],
+      "mean_mse": 0.17202493579185535,
+      "mean_mae": 0.23223204929594157,
+      "public_best_mse": 0.187,
+      "vs_public_ratio": 0.9199194427371944
+    },
+    {
+      "dataset": "Solar",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "MultiScalePatchMixerNet",
+        "InvertedChannelFormerNet",
+        "InvertedChannelFormerNet"
+      ],
+      "seq_lens": [
+        512,
+        720,
+        720,
+        1440
+      ],
+      "parameters": 3273692,
+      "member_parameters": [
+        3036938,
+        79184,
+        67265,
+        90305
+      ],
+      "mse": [
+        0.17845287648458535,
+        0.17947441305942657,
+        0.1772592081333863
+      ],
+      "mae": [
+        0.2424743899390114,
+        0.23958002639383352,
+        0.23851513616577213
+      ],
+      "mean_mse": 0.17839549922579942,
+      "mean_mae": 0.24018985083287236,
+      "public_best_mse": 0.19,
+      "vs_public_ratio": 0.9389236801357864
+    },
+    {
+      "dataset": "Solar",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "InvertedChannelFormerNet",
+        "PeriodicLagMultiStarNet",
+        "InvertedChannelFormerNet"
+      ],
+      "seq_lens": [
+        512,
+        720,
+        2016,
+        2016
+      ],
+      "parameters": 4063063,
+      "member_parameters": [
+        3234698,
+        92609,
+        601675,
+        134081
+      ],
+      "mse": [
+        0.18881051745184466,
+        0.1896315506355757,
+        0.18842746529947824
+      ],
+      "mae": [
+        0.24563029008657492,
+        0.244027917859097,
+        0.2442823199945917
+      ],
+      "mean_mse": 0.1889565111289662,
+      "mean_mae": 0.24464684264675454,
+      "public_best_mse": 0.197,
+      "vs_public_ratio": 0.9591701072536355
+    },
+    {
+      "dataset": "Traffic",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "RevINStarChannelMixer",
+        "SparseAnnualStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        336,
+        1008,
+        9072,
+        9120
+      ],
+      "parameters": 7847071,
+      "member_parameters": [
+        6971585,
+        194526,
+        337004,
+        343956
+      ],
+      "mse": [
+        0.3612649293750752,
+        0.35897806340054494,
+        0.35892938092847304
+      ],
+      "mae": [
+        0.25545057357293566,
+        0.25191163985839904,
+        0.2522581369192943
+      ],
+      "mean_mse": 0.35972412456803105,
+      "mean_mae": 0.25320678345020964,
+      "public_best_mse": 0.36,
+      "vs_public_ratio": 0.9992336793556418
+    },
+    {
+      "dataset": "Traffic",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "RevINStarChannelMixer",
+        "SparseAnnualStarV2Net",
+        "SparseEchoSpectralDUETNet"
+      ],
+      "seq_lens": [
+        336,
+        1008,
+        9072,
+        9120
+      ],
+      "parameters": 8119874,
+      "member_parameters": [
+        7045505,
+        297534,
+        370196,
+        406639
+      ],
+      "mse": [
+        0.3744549688133722,
+        0.3713651299938512,
+        0.3731658271636712
+      ],
+      "mae": [
+        0.2595212673873877,
+        0.2569994799379293,
+        0.26061863791190376
+      ],
+      "mean_mse": 0.37299530865696484,
+      "mean_mae": 0.25904646174574025,
+      "public_best_mse": 0.38,
+      "vs_public_ratio": 0.9815666017288548
+    },
+    {
+      "dataset": "Traffic",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagMultiStarNet",
+        "SparseAnnualStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        1008,
+        9120,
+        9120
+      ],
+      "parameters": 9115422,
+      "member_parameters": [
+        7968097,
+        293413,
+        426956,
+        426956
+      ],
+      "mse": [
+        0.38200095512048,
+        0.383646174730553,
+        0.3834390917284536
+      ],
+      "mae": [
+        0.25875260658886756,
+        0.2600049634599986,
+        0.25927930213542144
+      ],
+      "mean_mse": 0.38302874052649555,
+      "mean_mae": 0.2593456240614292,
+      "public_best_mse": 0.393,
+      "vs_public_ratio": 0.9746278384898105
+    },
+    {
+      "dataset": "Traffic",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagMultiStarNet",
+        "SparseAnnualStarV2Net",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        512,
+        1008,
+        9072,
+        9120
+      ],
+      "parameters": 9740070,
+      "member_parameters": [
+        8263777,
+        364453,
+        552404,
+        559436
+      ],
+      "mse": [
+        0.40680236795504116,
+        0.40645223612869813,
+        0.4075436631340714
+      ],
+      "mae": [
+        0.27428237924265175,
+        0.2734497664184403,
+        0.27481507189448723
+      ],
+      "mean_mse": 0.40693275573927024,
+      "mean_mae": 0.27418240585185977,
+      "public_best_mse": 0.434,
+      "vs_public_ratio": 0.937633077740254
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "LowRankSpectralDUETNet",
+        "InvertedChannelFormerNet",
+        "MultiRateNHitsEchoNet",
+        "ModernTCNEchoNet"
+      ],
+      "seq_lens": [
+        720,
+        1440,
+        8352,
+        8352
+      ],
+      "parameters": 481761,
+      "member_parameters": [
+        48688,
+        112705,
+        168839,
+        151529
+      ],
+      "mse": [
+        0.1428945404212303,
+        0.14281512310902716,
+        0.14356869102806252
+      ],
+      "mae": [
+        0.18691948490879967,
+        0.18767540944501399,
+        0.1876806634896621
+      ],
+      "mean_mse": 0.14309278485277332,
+      "mean_mae": 0.18742518594782526,
+      "public_best_mse": 0.143,
+      "vs_public_ratio": 1.000648845124289
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "InvertedChannelFormerNet",
+        "SparseSpectralGatedDUET",
+        "PeriodicLagMultiStarNet"
+      ],
+      "seq_lens": [
+        512,
+        720,
+        1008,
+        1440
+      ],
+      "parameters": 5638646,
+      "member_parameters": [
+        4750621,
+        87553,
+        537203,
+        263269
+      ],
+      "mse": [
+        0.18660464800271997,
+        0.18821452301603273,
+        0.18932083759620197
+      ],
+      "mae": [
+        0.23393412307227404,
+        0.2334833437721522,
+        0.23638317906128084
+      ],
+      "mean_mse": 0.18804666953831822,
+      "mean_mae": 0.23460021530190237,
+      "public_best_mse": 0.188,
+      "vs_public_ratio": 1.000248242225097
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "InvertedChannelFormerNet",
+        "LowRankSpectralDUETNet",
+        "SparseSpectralGatedDUET",
+        "HorizonGatedOrthoDualTower"
+      ],
+      "seq_lens": [
+        720,
+        1440,
+        1008,
+        1008
+      ],
+      "parameters": 1346962,
+      "member_parameters": [
+        101665,
+        97308,
+        546563,
+        601426
+      ],
+      "mse": [
+        0.23898970208535522,
+        0.23747707173488106,
+        0.23892142886878212
+      ],
+      "mae": [
+        0.27570462445748417,
+        0.27318339147615894,
+        0.2759665818048238
+      ],
+      "mean_mse": 0.2384627342296728,
+      "mean_mae": 0.27495153257948896,
+      "public_best_mse": 0.234,
+      "vs_public_ratio": 1.0190715138020203
+    },
+    {
+      "dataset": "Weather",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "FrequencyDecomposedRevINNet",
+        "LowRankSpectralDUETNet",
+        "SparseSpectralGatedDUET"
+      ],
+      "seq_lens": [
+        512,
+        1008,
+        1440,
+        1008
+      ],
+      "parameters": 6656030,
+      "member_parameters": [
+        5157181,
+        811202,
+        116124,
+        571523
+      ],
+      "mse": [
+        0.30146017126981656,
+        0.3025667332289607,
+        0.3056629806423398
+      ],
+      "mae": [
+        0.32033410616666247,
+        0.32092450577627857,
+        0.3243935410048677
+      ],
+      "mean_mse": 0.3032299617137057,
+      "mean_mae": 0.3218840509826029,
+      "public_best_mse": 0.305,
+      "vs_public_ratio": 0.9941965957826416
+    },
+    {
+      "dataset": "Wike2000",
+      "horizon": 24,
+      "ensemble_size": 3,
+      "families": [
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        112,
+        14,
+        21
+      ],
+      "parameters": 3703,
+      "member_parameters": [
+        2738,
+        411,
+        554
+      ],
+      "mse": [
+        416.72521041193494,
+        417.0074776118846,
+        416.729042640587
+      ],
+      "mae": [
+        0.9323593138756402,
+        0.9337549386551022,
+        0.9322460141498408
+      ],
+      "mean_mse": 416.8205768881355,
+      "mean_mae": 0.9327867555601944,
+      "public_best_mse": 428.107,
+      "vs_public_ratio": 0.9736364434315148
+    },
+    {
+      "dataset": "Wike2000",
+      "horizon": 36,
+      "ensemble_size": 3,
+      "families": [
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        112,
+        14,
+        36
+      ],
+      "parameters": 6128,
+      "member_parameters": [
+        4106,
+        615,
+        1407
+      ],
+      "mse": [
+        470.0893771876192,
+        469.7575903366739,
+        469.9881910592856
+      ],
+      "mae": [
+        1.0423500878382537,
+        1.0419707374305265,
+        1.0427222605490836
+      ],
+      "mean_mse": 469.9450528611929,
+      "mean_mae": 1.0423476952726212,
+      "public_best_mse": 474.385,
+      "vs_public_ratio": 0.9906406249379573
+    },
+    {
+      "dataset": "Wike2000",
+      "horizon": 48,
+      "ensemble_size": 3,
+      "families": [
+        "SparseSpectralGatedDUET",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        104,
+        112,
+        36
+      ],
+      "parameters": 26707,
+      "member_parameters": [
+        19358,
+        5474,
+        1875
+      ],
+      "mse": [
+        504.001320246274,
+        502.1884479940217,
+        505.44473251285876
+      ],
+      "mae": [
+        1.1572225779344125,
+        1.149274625803582,
+        1.166873474436268
+      ],
+      "mean_mse": 503.87816691771815,
+      "mean_mae": 1.1577902260580875,
+      "public_best_mse": 509.047,
+      "vs_public_ratio": 0.9898460592395557
+    },
+    {
+      "dataset": "Wike2000",
+      "horizon": 60,
+      "ensemble_size": 3,
+      "families": [
+        "SparseSpectralGatedDUET",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        36,
+        112,
+        36
+      ],
+      "parameters": 45270,
+      "member_parameters": [
+        36085,
+        6842,
+        2343
+      ],
+      "mse": [
+        521.5003771491541,
+        524.0067505110161,
+        521.5328907768466
+      ],
+      "mae": [
+        1.171733304399977,
+        1.1783870921686812,
+        1.1707911980679597
+      ],
+      "mean_mse": 522.346672812339,
+      "mean_mae": 1.173637198212206,
+      "public_best_mse": 518.157,
+      "vs_public_ratio": 1.0080857207609641
+    },
+    {
+      "dataset": "Wind",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "PeriodicLagMultiStarNet",
+        "RobustMedianRevINLinearNet",
+        "SparseSpectralGatedDUET"
+      ],
+      "seq_lens": [
+        96,
+        1920,
+        2016,
+        1344
+      ],
+      "parameters": 3615008,
+      "member_parameters": [
+        2425374,
+        293171,
+        193730,
+        702733
+      ],
+      "mse": [
+        0.8303938286296955,
+        0.8366411455349079,
+        0.8363204260926532
+      ],
+      "mae": [
+        0.6137713855589887,
+        0.6158509980509284,
+        0.6166571622968553
+      ],
+      "mean_mse": 0.8344518000857521,
+      "mean_mae": 0.6154265153022574,
+      "public_best_mse": 0.784,
+      "vs_public_ratio": 1.0643517858236635
+    },
+    {
+      "dataset": "Wind",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "InvertedChannelFormerNet",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        96,
+        1920,
+        672,
+        2016
+      ],
+      "parameters": 3133283,
+      "member_parameters": [
+        2474718,
+        141697,
+        129410,
+        387458
+      ],
+      "mse": [
+        0.9784690048739029,
+        0.9709420985756356,
+        0.975068084346194
+      ],
+      "mae": [
+        0.6992817269619158,
+        0.6962184171859905,
+        0.6983417019445115
+      ],
+      "mean_mse": 0.9748263959319108,
+      "mean_mae": 0.6979472820308059,
+      "public_best_mse": 0.947,
+      "vs_public_ratio": 1.0293837338246155
+    },
+    {
+      "dataset": "Wind",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "RevINStarChannelMixer",
+        "RobustMedianRevINLinearNet",
+        "RobustMedianRevINLinearNet"
+      ],
+      "seq_lens": [
+        96,
+        1920,
+        672,
+        2016
+      ],
+      "parameters": 4268386,
+      "member_parameters": [
+        2548734,
+        815136,
+        226466,
+        678050
+      ],
+      "mse": [
+        1.093010417820656,
+        1.0838705954107744,
+        1.0764468200445343
+      ],
+      "mae": [
+        0.7578877726870217,
+        0.7559552100139307,
+        0.7552407175857239
+      ],
+      "mean_mse": 1.0844426110919883,
+      "mean_mae": 0.756361233428892,
+      "public_best_mse": 1.069,
+      "vs_public_ratio": 1.0144458476070985
+    },
+    {
+      "dataset": "Wind",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "OrthoDualTowerV21Baseline",
+        "MultiScalePatchMixerNet",
+        "PeriodicLagMultiStarNet",
+        "InvertedChannelFormerNet"
+      ],
+      "seq_lens": [
+        96,
+        512,
+        1920,
+        1920
+      ],
+      "parameters": 3835818,
+      "member_parameters": [
+        2746110,
+        462592,
+        433675,
+        193441
+      ],
+      "mse": [
+        1.141590598517314,
+        1.1452560984592906,
+        1.1464176003100655
+      ],
+      "mae": [
+        0.7878694075549969,
+        0.7892209812012654,
+        0.7898847883120657
+      ],
+      "mean_mse": 1.14442143242889,
+      "mean_mae": 0.7889917256894426,
+      "public_best_mse": 1.169,
+      "vs_public_ratio": 0.9789747069537125
+    },
+    {
+      "dataset": "ZafNoo",
+      "horizon": 96,
+      "ensemble_size": 4,
+      "families": [
+        "PureCIRevINShrinkNet",
+        "MultiScalePatchMixerNet",
+        "RevINStarChannelMixer",
+        "PeriodicLagGraphFormerNet"
+      ],
+      "seq_lens": [
+        512,
+        1344,
+        2016,
+        1008
+      ],
+      "parameters": 1296471,
+      "member_parameters": [
+        193856,
+        259360,
+        354104,
+        489151
+      ],
+      "mse": [
+        0.43537958763931683,
+        0.4367833599888421,
+        0.4304301942506014
+      ],
+      "mae": [
+        0.40339262465254294,
+        0.4073833099788746,
+        0.39993645281094387
+      ],
+      "mean_mse": 0.4341977139595868,
+      "mean_mae": 0.4035707958141205,
+      "public_best_mse": 0.412,
+      "vs_public_ratio": 1.0538779465038515
+    },
+    {
+      "dataset": "ZafNoo",
+      "horizon": 192,
+      "ensemble_size": 4,
+      "families": [
+        "MultiScalePatchMixerNet",
+        "RevINStarChannelMixer",
+        "PeriodicLagGraphFormerNet",
+        "SparseAnnualStarV2Net"
+      ],
+      "seq_lens": [
+        1344,
+        2016,
+        1008,
+        4128
+      ],
+      "parameters": 1756882,
+      "member_parameters": [
+        393184,
+        553880,
+        512347,
+        297471
+      ],
+      "mse": [
+        0.4842133758673606,
+        0.4891374367799971,
+        0.5044923584992227
+      ],
+      "mae": [
+        0.43329424629567087,
+        0.4388909194077758,
+        0.4477033335052941
+      ],
+      "mean_mse": 0.49261439038219346,
+      "mean_mae": 0.4399628330695803,
+      "public_best_mse": 0.472,
+      "vs_public_ratio": 1.0436745558944778
+    },
+    {
+      "dataset": "ZafNoo",
+      "horizon": 336,
+      "ensemble_size": 4,
+      "families": [
+        "InvertedChannelFormerNet",
+        "PeriodicLagGraphFormerNet",
+        "SparseAnnualGraphFormerNet",
+        "SparseAnnualGraphFormerNet"
+      ],
+      "seq_lens": [
+        1344,
+        1008,
+        3024,
+        4128
+      ],
+      "parameters": 1787738,
+      "member_parameters": [
+        124705,
+        547091,
+        525687,
+        590255
+      ],
+      "mse": [
+        0.5429829222311583,
+        0.5349522458652606,
+        0.5292930602201794
+      ],
+      "mae": [
+        0.47037225397301796,
+        0.46601802658082914,
+        0.4659791054984855
+      ],
+      "mean_mse": 0.5357427427721995,
+      "mean_mae": 0.4674564620174442,
+      "public_best_mse": 0.504,
+      "vs_public_ratio": 1.0629816324845227
+    },
+    {
+      "dataset": "ZafNoo",
+      "horizon": 720,
+      "ensemble_size": 4,
+      "families": [
+        "SparseAnnualStarV2Net",
+        "SparseAnnualGraphFormerNet",
+        "ModernTCNEchoNet",
+        "ModernTCNEchoNet"
+      ],
+      "seq_lens": [
+        3024,
+        4128,
+        1440,
+        1440
+      ],
+      "parameters": 2372425,
+      "member_parameters": [
+        553611,
+        731951,
+        421127,
+        665736
+      ],
+      "mse": [
+        0.5596606800767823,
+        0.5596459062878024,
+        0.5356157083552223
+      ],
+      "mae": [
+        0.46867814237648486,
+        0.4665555382995153,
+        0.45074047793666655
+      ],
+      "mean_mse": 0.5516407649066023,
+      "mean_mae": 0.46199138620422225,
+      "public_best_mse": 0.54,
+      "vs_public_ratio": 1.0215569720492634
+    }
+  ]
+}
